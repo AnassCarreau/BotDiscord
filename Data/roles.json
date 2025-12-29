@@ -1,0 +1,785 @@
+﻿{
+  "Roles": [
+    {
+      "_comment": "════════════════════════════════════════════════════════════",
+      "_section": "STAFF - Roles de administración y moderación",
+      "_comment2": "════════════════════════════════════════════════════════════"
+    },
+    {
+      "Name": "👑 Owner",
+      "Color": "#FFD700",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 100,
+      "Category": "Staff",
+      "Description": "Dueño del servidor",
+      "Permissions": [ "Administrator" ]
+    },
+    {
+      "Name": "🛡️ Admin",
+      "Color": "#E74C3C",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 99,
+      "Category": "Staff",
+      "Description": "Administrador con todos los permisos",
+      "Permissions": [ "Administrator" ]
+    },
+    {
+      "Name": "🔧 Mod",
+      "Color": "#3498DB",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 98,
+      "Category": "Staff",
+      "Description": "Moderador del servidor",
+      "Permissions": [
+        "ManageMessages",
+        "KickMembers",
+        "BanMembers",
+        "MuteMembers",
+        "DeafenMembers",
+        "MoveMembers",
+        "ManageNicknames",
+        "ViewAuditLog",
+        "ManageThreads",
+        "ModerateMembers",
+        "ManageEvents",
+        "CreateEvents",
+        "ViewGuildInsights",
+        "SendPolls",
+        "ManageWebhooks"
+      ]
+    },
+    {
+      "Name": "🎛️ Event Manager",
+      "Color": "#9B59B6",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 97,
+      "Category": "Staff",
+      "Description": "Organizador de eventos y galas",
+      "Permissions": [
+        "ManageMessages",
+        "MuteMembers",
+        "MoveMembers",
+        "ManageEvents",
+        "CreateEvents",
+        "SendPolls",
+        "SetVoiceChannelStatus",
+        "PrioritySpeaker",
+        "ManageThreads",
+        "MentionEveryone"
+      ]
+    },
+    {
+      "Name": "🤝 Support",
+      "Color": "#2ECC71",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 96,
+      "Category": "Staff",
+      "Description": "Equipo de soporte y ayuda",
+      "Permissions": [
+        "ManageMessages",
+        "ViewAuditLog",
+        "ManageThreads",
+        "ModerateMembers",
+        "SendPolls"
+      ]
+    },
+    {
+      "Name": "🎙️ DJ",
+      "Color": "#1DB954",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 95,
+      "Category": "Staff",
+      "Description": "Control de música y canales de voz",
+      "Permissions": [
+        "Connect",
+        "Speak",
+        "Stream",
+        "MuteMembers",
+        "DeafenMembers",
+        "MoveMembers",
+        "PrioritySpeaker",
+        "UseSoundboard",
+        "UseExternalSounds",
+        "SetVoiceChannelStatus"
+      ]
+    },
+    {
+      "Name": "📸 Media Manager",
+      "Color": "#E91E63",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 94,
+      "Category": "Staff",
+      "Description": "Gestión de contenido y redes sociales",
+      "Permissions": [
+        "ManageMessages",
+        "EmbedLinks",
+        "AttachFiles",
+        "ManageWebhooks",
+        "SendPolls"
+      ]
+    },
+
+    {
+      "_comment": "════════════════════════════════════════════════════════════",
+      "_section": "ESPECIALES - Roles de reconocimiento",
+      "_comment2": "════════════════════════════════════════════════════════════"
+    },
+    {
+      "Name": "💎 Booster",
+      "Color": "#F47FFF",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 85,
+      "Category": "Especiales",
+      "Description": "Miembro que mejora el servidor con Nitro Boost",
+      "Permissions": [
+        "UseExternalEmojis",
+        "UseExternalStickers",
+        "EmbedLinks",
+        "AttachFiles",
+        "CreateInstantInvite",
+        "PrioritySpeaker",
+        "Stream",
+        "UseSoundboard",
+        "UseExternalSounds",
+        "SendVoiceMessages",
+        "CreatePublicThreads",
+        "CreatePrivateThreads",
+        "SetVoiceChannelStatus",
+        "UseExternalApps",
+        "SendPolls"
+      ]
+    },
+    {
+      "Name": "⭐ VIP",
+      "Color": "#F1C40F",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 84,
+      "Category": "Especiales",
+      "Description": "Miembro VIP con beneficios exclusivos",
+      "Permissions": [
+        "UseExternalEmojis",
+        "UseExternalStickers",
+        "EmbedLinks",
+        "AttachFiles",
+        "CreateInstantInvite",
+        "Stream",
+        "UseSoundboard",
+        "SendVoiceMessages",
+        "CreatePublicThreads",
+        "UseExternalApps",
+        "SendPolls"
+      ]
+    },
+    {
+      "Name": "🌟 Invitado Especial",
+      "Color": "#E67E22",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 83,
+      "Category": "Especiales",
+      "Description": "Invitado especial o colaborador",
+      "Permissions": [
+        "UseExternalEmojis",
+        "UseExternalStickers",
+        "EmbedLinks",
+        "Stream",
+        "SendVoiceMessages",
+        "PrioritySpeaker"
+      ]
+    },
+    {
+      "Name": "🎬 Streamer",
+      "Color": "#9146FF",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 82,
+      "Category": "Especiales",
+      "Description": "Creador de contenido / Streamer verificado",
+      "Permissions": [
+        "Stream",
+        "PrioritySpeaker",
+        "SetVoiceChannelStatus",
+        "UseExternalEmojis",
+        "UseExternalStickers",
+        "AttachFiles",
+        "EmbedLinks",
+        "SendVoiceMessages",
+        "CreatePublicThreads"
+      ]
+    },
+    {
+      "Name": "🎨 Artista",
+      "Color": "#FF6B6B",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 81,
+      "Category": "Especiales",
+      "Description": "Artista o diseñador de la comunidad",
+      "Permissions": [
+        "AttachFiles",
+        "EmbedLinks",
+        "UseExternalEmojis",
+        "UseExternalStickers",
+        "CreatePublicThreads"
+      ]
+    },
+    {
+      "Name": "🏆 OG Member",
+      "Color": "#9B59B6",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 80,
+      "Category": "Especiales",
+      "Description": "Miembro original / Fundador",
+      "Permissions": [
+        "UseExternalEmojis",
+        "UseExternalStickers",
+        "CreatePublicThreads",
+        "UseExternalSounds"
+      ]
+    },
+    {
+      "Name": "🎂 Cumpleañero",
+      "Color": "#FF69B4",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 79,
+      "Category": "Especiales",
+      "Description": "¡Hoy es su cumpleaños!",
+      "Permissions": []
+    },
+
+    {
+      "_comment": "════════════════════════════════════════════════════════════",
+      "_section": "MIEMBROS - Roles base de la comunidad",
+      "_comment2": "════════════════════════════════════════════════════════════"
+    },
+    {
+      "Name": "✅ Verificado",
+      "Color": "#1ABC9C",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 70,
+      "Category": "Miembros",
+      "Description": "Miembro verificado con acceso completo",
+      "Permissions": [
+        "ViewChannel",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "EmbedLinks",
+        "AttachFiles",
+        "AddReactions",
+        "UseExternalEmojis",
+        "UseExternalStickers",
+        "ReadMessageHistory",
+        "Connect",
+        "Speak",
+        "Stream",
+        "UseVAD",
+        "UseSoundboard",
+        "SendVoiceMessages",
+        "CreatePublicThreads",
+        "UseExternalApps",
+        "SendPolls",
+        "CreateInstantInvite"
+      ]
+    },
+    {
+      "Name": "👤 Miembro",
+      "Color": "#95A5A6",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 69,
+      "Category": "Miembros",
+      "Description": "Miembro básico sin verificar",
+      "Permissions": [
+        "ViewChannel",
+        "SendMessages",
+        "AddReactions",
+        "ReadMessageHistory",
+        "Connect",
+        "Speak",
+        "UseVAD"
+      ]
+    },
+
+    {
+      "_comment": "════════════════════════════════════════════════════════════",
+      "_section": "NIVELES - Roles de XP y actividad (Arcane/AmariBot)",
+      "_comment2": "════════════════════════════════════════════════════════════"
+    },
+    {
+      "Name": "💎 Nivel 100",
+      "Color": "#9B59B6",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 60,
+      "Category": "Niveles",
+      "Description": "🏆 LEYENDA - Máximo nivel alcanzable",
+      "Permissions": [
+        "CreatePrivateThreads",
+        "UseExternalSounds",
+        "SetVoiceChannelStatus",
+        "PrioritySpeaker"
+      ]
+    },
+    {
+      "Name": "👑 Nivel 75",
+      "Color": "#E74C3C",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 59,
+      "Category": "Niveles",
+      "Description": "Élite de la comunidad",
+      "Permissions": [
+        "CreatePrivateThreads",
+        "UseExternalSounds"
+      ]
+    },
+    {
+      "Name": "🏅 Nivel 50",
+      "Color": "#E67E22",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 58,
+      "Category": "Niveles",
+      "Description": "Veterano de la comunidad",
+      "Permissions": [
+        "UseExternalSounds"
+      ]
+    },
+    {
+      "Name": "🥇 Nivel 30",
+      "Color": "#F39C12",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 57,
+      "Category": "Niveles",
+      "Description": "Miembro muy activo",
+      "Permissions": []
+    },
+    {
+      "Name": "🥈 Nivel 20",
+      "Color": "#F1C40F",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 56,
+      "Category": "Niveles",
+      "Description": "Miembro activo",
+      "Permissions": []
+    },
+    {
+      "Name": "🥉 Nivel 10",
+      "Color": "#2ECC71",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 55,
+      "Category": "Niveles",
+      "Description": "Miembro regular",
+      "Permissions": []
+    },
+    {
+      "Name": "🌱 Nivel 5",
+      "Color": "#3498DB",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 54,
+      "Category": "Niveles",
+      "Description": "Novato en crecimiento",
+      "Permissions": []
+    },
+
+    {
+      "_comment": "════════════════════════════════════════════════════════════",
+      "_section": "PING ROLES - JUEGOS",
+      "_comment2": "════════════════════════════════════════════════════════════"
+    },
+    {
+      "Name": "🎮 Juegos",
+      "Color": "#3498DB",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 45,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Ping general para juegos",
+      "Permissions": []
+    },
+    {
+      "Name": "🔴 Among Us",
+      "Color": "#E74C3C",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 44,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de Among Us",
+      "Permissions": []
+    },
+    {
+      "Name": "⚽ EA FC / FIFA",
+      "Color": "#27AE60",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 43,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de EA FC / FIFA",
+      "Permissions": []
+    },
+    {
+      "Name": "🧱 Minecraft",
+      "Color": "#8B4513",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 42,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de Minecraft",
+      "Permissions": []
+    },
+    {
+      "Name": "🎯 Valorant",
+      "Color": "#FF4655",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 41,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de Valorant",
+      "Permissions": []
+    },
+    {
+      "Name": "🏆 League of Legends",
+      "Color": "#C89B3C",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 40,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de LoL",
+      "Permissions": []
+    },
+    {
+      "Name": "🔫 Fortnite",
+      "Color": "#9D4DFF",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 39,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de Fortnite",
+      "Permissions": []
+    },
+    {
+      "Name": "🚗 GTA / FiveM",
+      "Color": "#FF6B00",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 38,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de GTA V / FiveM",
+      "Permissions": []
+    },
+    {
+      "Name": "🎮 Call of Duty",
+      "Color": "#1A1A1A",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 37,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de CoD (Warzone, MW, etc)",
+      "Permissions": []
+    },
+    {
+      "Name": "🚀 Rocket League",
+      "Color": "#0080FF",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 36,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de Rocket League",
+      "Permissions": []
+    },
+    {
+      "Name": "🃏 Clash Royale",
+      "Color": "#4A90D9",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 35,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de Clash Royale",
+      "Permissions": []
+    },
+    {
+      "Name": "🎲 Casino",
+      "Color": "#FFD700",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 34,
+      "Category": "Ping Roles - Juegos",
+      "Description": "Notificaciones de minijuegos y casino",
+      "Permissions": []
+    },
+
+    {
+      "_comment": "════════════════════════════════════════════════════════════",
+      "_section": "PING ROLES - NOTIFICACIONES",
+      "_comment2": "════════════════════════════════════════════════════════════"
+    },
+    {
+      "Name": "📢 Anuncios",
+      "Color": "#9B59B6",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 30,
+      "Category": "Ping Roles - Notificaciones",
+      "Description": "Ping para anuncios importantes",
+      "Permissions": []
+    },
+    {
+      "Name": "🎉 Eventos",
+      "Color": "#E91E63",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 29,
+      "Category": "Ping Roles - Notificaciones",
+      "Description": "Ping para eventos y actividades",
+      "Permissions": []
+    },
+    {
+      "Name": "🎁 Sorteos",
+      "Color": "#00BCD4",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 28,
+      "Category": "Ping Roles - Notificaciones",
+      "Description": "Ping para sorteos y giveaways",
+      "Permissions": []
+    },
+    {
+      "Name": "🆕 Updates",
+      "Color": "#2196F3",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 27,
+      "Category": "Ping Roles - Notificaciones",
+      "Description": "Ping para actualizaciones del servidor",
+      "Permissions": []
+    },
+    {
+      "Name": "🎬 Movie Night",
+      "Color": "#E50914",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 26,
+      "Category": "Ping Roles - Notificaciones",
+      "Description": "Ping para noches de películas",
+      "Permissions": []
+    },
+    {
+      "Name": "🎵 Music Sessions",
+      "Color": "#1DB954",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 25,
+      "Category": "Ping Roles - Notificaciones",
+      "Description": "Ping para sesiones de música",
+      "Permissions": []
+    },
+    {
+      "Name": "🏆 Torneos",
+      "Color": "#FFD700",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 24,
+      "Category": "Ping Roles - Notificaciones",
+      "Description": "Ping para torneos competitivos",
+      "Permissions": []
+    },
+
+    {
+      "_comment": "════════════════════════════════════════════════════════════",
+      "_section": "COLORES - Roles cosméticos auto-asignables",
+      "_comment2": "════════════════════════════════════════════════════════════"
+    },
+    {
+      "Name": "🎨 Rojo",
+      "Color": "#E74C3C",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 18,
+      "Category": "Colores",
+      "Description": "Color rojo para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Naranja",
+      "Color": "#E67E22",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 17,
+      "Category": "Colores",
+      "Description": "Color naranja para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Amarillo",
+      "Color": "#F1C40F",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 16,
+      "Category": "Colores",
+      "Description": "Color amarillo para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Verde",
+      "Color": "#2ECC71",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 15,
+      "Category": "Colores",
+      "Description": "Color verde para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Cyan",
+      "Color": "#1ABC9C",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 14,
+      "Category": "Colores",
+      "Description": "Color cyan para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Azul",
+      "Color": "#3498DB",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 13,
+      "Category": "Colores",
+      "Description": "Color azul para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Morado",
+      "Color": "#9B59B6",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 12,
+      "Category": "Colores",
+      "Description": "Color morado para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Rosa",
+      "Color": "#E91E63",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 11,
+      "Category": "Colores",
+      "Description": "Color rosa para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Blanco",
+      "Color": "#FFFFFF",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 10,
+      "Category": "Colores",
+      "Description": "Color blanco para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Negro",
+      "Color": "#1A1A1A",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 9,
+      "Category": "Colores",
+      "Description": "Color negro para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Coral",
+      "Color": "#FF7F50",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 8,
+      "Category": "Colores",
+      "Description": "Color coral para tu nombre",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Lavanda",
+      "Color": "#E6E6FA",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 7,
+      "Category": "Colores",
+      "Description": "Color lavanda para tu nombre",
+      "Permissions": []
+    },
+
+    {
+      "_comment": "════════════════════════════════════════════════════════════",
+      "_section": "SISTEMA - Roles de control interno",
+      "_comment2": "════════════════════════════════════════════════════════════"
+    },
+    {
+      "Name": "🤖 Bots",
+      "Color": "#7289DA",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 5,
+      "Category": "Sistema",
+      "Description": "Rol para todos los bots",
+      "Permissions": []
+    },
+    {
+      "Name": "🔇 Muted",
+      "Color": "#2C2F33",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 4,
+      "Category": "Sistema",
+      "Description": "Usuario silenciado - Sin permisos de hablar",
+      "Permissions": []
+    },
+    {
+      "Name": "⏳ En Verificación",
+      "Color": "#99AAB5",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 3,
+      "Category": "Sistema",
+      "Description": "Usuario pendiente de verificación",
+      "Permissions": []
+    },
+    {
+      "Name": "🚫 Warned",
+      "Color": "#FF6B6B",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 2,
+      "Category": "Sistema",
+      "Description": "Usuario con advertencias activas",
+      "Permissions": []
+    },
+    {
+      "Name": "👁️ Lurker",
+      "Color": "#4A4A4A",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 1,
+      "Category": "Sistema",
+      "Description": "Usuario inactivo (30+ días sin mensajes)",
+      "Permissions": []
+    }
+  ]
+}
