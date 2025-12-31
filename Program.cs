@@ -12,8 +12,6 @@ class Program
     private static AppConfig _config = null!;
     private static RoleService _roleService = null!;
     private static ChannelService _channelService = null!;
-    private static WelcomeService _welcomeService = null!;
-    private static AutoModService _autoModService = null!;
 
     static async Task Main(string[] args)
     {
@@ -33,8 +31,6 @@ class Program
         // Inicializar servicios
         _roleService = new RoleService();
         _channelService = new ChannelService();
-        _welcomeService = new WelcomeService();
-        _autoModService = new AutoModService();
 
         // Configurar cliente
         var socketConfig = new DiscordSocketConfig
@@ -123,14 +119,12 @@ class Program
             Console.WriteLine("║  1. 🚀 Crear TODO (roles + canales + embeds)  ║");
             Console.WriteLine("║  2. 🎭 Solo crear roles                       ║");
             Console.WriteLine("║  3. 📁 Solo crear canales                     ║");
-            Console.WriteLine("║  4. 📝 Enviar embeds de bienvenida            ║");
-            Console.WriteLine("║  5. 🛡️  Configurar AutoMod                     ║");
-            Console.WriteLine("║  6. 👁️  Ver estructura actual                  ║");
-            Console.WriteLine("║  7. 📤 Exportar estructura                    ║");
+            Console.WriteLine("║  4. 👁️  Ver estructura actual                  ║");
+            Console.WriteLine("║  5. 📤 Exportar estructura                    ║");
             Console.WriteLine("║  ─────────────────────────────────────────────║");
-            Console.WriteLine("║  8. ⚠️  Eliminar canales                       ║");
-            Console.WriteLine("║  9. ⚠️  Eliminar roles                         ║");
-            Console.WriteLine("║  0. 🚪 Salir                                  ║");
+            Console.WriteLine("║  6. ⚠️  Eliminar canales                       ║");
+            Console.WriteLine("║  7. ⚠️  Eliminar roles                         ║");
+            Console.WriteLine("║  8. 🚪 Salir                                  ║");
             Console.WriteLine("╚═══════════════════════════════════════════════╝");
             Console.ResetColor();
             Console.Write("\n👉 Opción: ");
@@ -151,24 +145,18 @@ class Program
                         await CreateChannelsOnlyAsync(guild);
                         break;
                     case "4":
-                        await _welcomeService.SendAllEmbedsAsync(guild);
-                        break;
-                    case "5":
-                        await _autoModService.SetupAutoModRulesAsync(guild);
-                        break;
-                    case "6":
                         ShowCurrentStructure(guild);
                         break;
-                    case "7":
+                    case "5":
                         await ExportStructureAsync(guild);
                         break;
-                    case "8":
+                    case "6":
                         await DeleteChannelsWithConfirmAsync(guild);
                         break;
-                    case "9":
+                    case "7":
                         await DeleteRolesWithConfirmAsync(guild);
                         break;
-                    case "0":
+                    case "8":
                         Console.WriteLine("\n👋 ¡Configuración completada! Ya puedes cerrar.");
                         Environment.Exit(0);
                         break;
@@ -220,12 +208,6 @@ class Program
 
         await Task.Delay(2000);
         guild = _client.GetGuild(_config.GuildId);
-
-        // 4. Enviar embeds
-        await _welcomeService.SendAllEmbedsAsync(guild);
-
-        // 5. Configurar AutoMod
-        await _autoModService.SetupAutoModRulesAsync(guild);
 
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("\n════════════════════════════════════════════");

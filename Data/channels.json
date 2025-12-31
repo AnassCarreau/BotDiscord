@@ -1,926 +1,533 @@
 ﻿{
   "Categories": [
     {
-      "_comment": "═══════════════ INICIO ═══════════════",
-      "Name": "📌 EMPIEZA AQUÍ",
+      "Name": "📌 BIENVENIDO AL BARRIO",
       "Position": 0,
-      "Permissions": [],
       "Channels": [
         {
-          "Name": "👋-bienvenida",
+          "Name": "👋-aduana",
           "Type": "text",
-          "Topic": "¡Bienvenido! Lee las normas y completa el onboarding.",
+          "Topic": "Control de fronteras. Enseña el pasaporte.",
           "Position": 0,
           "Permissions": [
             {
               "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-              "Deny": [ "SendMessages", "AddReactions" ]
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages" ]
             }
           ]
         },
         {
-          "Name": "✅-verificacion",
+          "Name": "✅-passport",
           "Type": "text",
-          "Topic": "Verifica tu cuenta para acceder al servidor.",
+          "Topic": "Verifícate aquí para entrar legalmente.",
           "Position": 1,
           "Permissions": [
             {
               "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory", "AddReactions" ],
+              "Allow": [ "ViewChannel" ],
               "Deny": [ "SendMessages" ]
             },
             {
-              "Target": "✅ Verificado",
-              "TargetType": "role",
+              "Target": "✅ Halal",
               "Allow": [],
               "Deny": [ "ViewChannel" ]
             }
           ]
         },
         {
-          "Name": "📜-normas",
+          "Name": "📜-constitucion",
           "Type": "text",
-          "Topic": "Normas del servidor. Léelas antes de participar.",
+          "Topic": "Las leyes del barrio. El que avisa no es traidor.",
           "Position": 2,
           "Permissions": [
             {
               "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-              "Deny": [ "SendMessages", "AddReactions" ]
-            }
-          ]
-        },
-        {
-          "Name": "📢-info-server",
-          "Type": "text",
-          "Topic": "Información general del servidor, links útiles, FAQ.",
-          "Position": 3,
-          "Permissions": [
-            {
-              "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
+              "Allow": [ "ViewChannel" ],
               "Deny": [ "SendMessages" ]
             }
           ]
         },
         {
-          "Name": "🎭-roles",
+          "Name": "📢-minarete",
+          "Type": "announcement",
+          "Topic": "La llamada del Jeque. Noticias importantes.",
+          "Position": 3,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages" ]
+            }
+          ]
+        },
+        {
+          "Name": "🎁-sadaqa-sorteos",
           "Type": "text",
-          "Topic": "Selecciona tus roles de juegos, colores y notificaciones.",
+          "Topic": "Sorteos de Nitro y juegos. ¡Bismillah y suerte!",
           "Position": 4,
           "Permissions": [
             {
               "Target": "everyone",
-              "TargetType": "role",
               "Allow": [ "ViewChannel", "ReadMessageHistory", "AddReactions" ],
               "Deny": [ "SendMessages" ]
             }
           ]
         },
         {
-          "Name": "📣-anuncios",
-          "Type": "announcement",
-          "Topic": "Anuncios oficiales del servidor. ¡Síguenos!",
+          "Name": "🏆-moro-tw-awards",
+          "Type": "text",
+          "Topic": "Votaciones oficiales de la comunidad.",
           "Position": 5,
           "Permissions": [
             {
               "Target": "everyone",
-              "TargetType": "role",
               "Allow": [ "ViewChannel", "ReadMessageHistory" ],
+              "Deny": [ "SendMessages", "AddReactions" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "🕌 LA MEZQUITA",
+      "Position": 1,
+      "Channels": [
+        {
+          "Name": "🕌-athan",
+          "Type": "text",
+          "Topic": "Horarios de rezo automáticos (MuslimBot).",
+          "Position": 0,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
               "Deny": [ "SendMessages" ]
             }
           ]
         },
         {
-          "Name": "🔔-changelogs",
-          "Type": "announcement",
-          "Topic": "Historial de cambios y actualizaciones.",
-          "Position": 6,
+          "Name": "📖-recitaciones",
+          "Type": "text",
+          "Topic": "Versículos y recordatorios diarios.",
+          "Position": 1,
           "Permissions": [
             {
               "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
+              "Allow": [ "ViewChannel" ],
               "Deny": [ "SendMessages" ]
             }
           ]
         }
       ]
     },
-
     {
-      "_comment": "═══════════════ EVENTOS ═══════════════",
-      "Name": "🏆 EVENTOS",
-      "Position": 1,
+      "Name": "💬 CASABLANCA TWITTER",
+      "Position": 2,
       "Permissions": [
         {
-          "Target": "✅ Verificado",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
+          "Target": "everyone",
+          "Allow": [],
+          "Deny": [ "ViewChannel" ]
         },
         {
+          "Target": "✅ Halal",
+          "Allow": [ "ViewChannel" ],
+          "Deny": []
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "🐦-tuit-line",
+          "Type": "text",
+          "Topic": "Chat general. Salseo permitido pero con respeto.",
+          "Position": 0
+        },
+        {
+          "Name": "💩-shitpost",
+          "Type": "text",
+          "Topic": "SOLO MEMES. Texto = Ban (es broma, pero casi).",
+          "Position": 1
+        },
+        {
+          "Name": "🔥-beef",
+          "Type": "text",
+          "Topic": "Debates serios y funadas. Aquí vuelan los cuchillos (metafóricamente).",
+          "Slowmode": 10,
+          "Position": 2
+        },
+        {
+          "Name": "⚽-el-chiringuito",
+          "Type": "text",
+          "Topic": "Debates de fútbol. Madrid, Barça y Selección.",
+          "Position": 3
+        },
+        {
+          "Name": "🕵️-confesiones",
+          "Type": "text",
+          "Topic": "Secretos anónimos. Nadie sabrá que fuiste tú.",
+          "Position": 4
+        },
+        {
+          "Name": "📸-postureo",
+          "Type": "text",
+          "Topic": "Sube tus fotos, outfits y setups. Flexea.",
+          "Position": 5
+        },
+        {
+          "Name": "🎂-fiesta-cumpleaños",
+          "Type": "text",
+          "Topic": "¡Felicita a los Khouyas en su día!",
+          "Position": 6
+        }
+      ]
+    },
+    {
+      "Name": "🚻 HAMMAM & SALÓN",
+      "Position": 3,
+      "Permissions": [
+        {
           "Target": "everyone",
-          "TargetType": "role",
           "Allow": [],
           "Deny": [ "ViewChannel" ]
         }
       ],
       "Channels": [
         {
-          "Name": "📅-calendario",
-          "Type": "text",
-          "Topic": "Calendario de eventos. Usa /events para ver próximos eventos.",
+          "Name": "🚹-salon-de-te",
+          "Type": "voice",
+          "UserLimit": 20,
           "Position": 0,
           "Permissions": [
             {
-              "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-              "Deny": [ "SendMessages" ]
-            }
-          ]
-        },
-        {
-          "Name": "🗳️-encuestas",
-          "Type": "text",
-          "Topic": "Encuestas de la comunidad. ¡Tu opinión importa!",
-          "Position": 1,
-          "Permissions": [
-            {
-              "Target": "✅ Verificado",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory", "AddReactions" ],
-              "Deny": [ "SendMessages" ]
+              "Target": "🚹 Rajel",
+              "Allow": [ "ViewChannel", "Connect", "Speak" ],
+              "Deny": []
             },
             {
-              "Target": "🔧 Mod",
-              "TargetType": "role",
-              "Allow": [ "SendMessages", "SendPolls", "ManageMessages" ],
+              "Target": "🚺 Sultana",
+              "Allow": [],
+              "Deny": [ "ViewChannel" ]
+            },
+            {
+              "Target": "🛡️ Seguridad",
+              "Allow": [ "ViewChannel", "Connect", "Speak" ],
               "Deny": []
             }
           ]
         },
         {
-          "Name": "🎉-sorteos",
-          "Type": "text",
-          "Topic": "Sorteos activos. ¡Participa y gana!",
-          "Position": 2,
+          "Name": "🚺-hammam-privado",
+          "Type": "voice",
+          "UserLimit": 20,
+          "Position": 1,
           "Permissions": [
             {
-              "Target": "✅ Verificado",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory", "AddReactions" ],
-              "Deny": [ "SendMessages" ]
+              "Target": "🚺 Sultana",
+              "Allow": [ "ViewChannel", "Connect", "Speak" ],
+              "Deny": []
+            },
+            {
+              "Target": "🚹 Rajel",
+              "Allow": [],
+              "Deny": [ "ViewChannel" ]
+            },
+            {
+              "Target": "🛡️ Seguridad",
+              "Allow": [ "ViewChannel", "Connect", "Speak" ],
+              "Deny": []
             }
           ]
-        },
-        {
-          "Name": "💬-chat-evento",
-          "Type": "text",
-          "Topic": "Chat activo durante eventos en vivo.",
-          "Slowmode": 5,
-          "Position": 3,
-          "Permissions": []
-        },
-        {
-          "Name": "🏅-hall-of-fame",
-          "Type": "text",
-          "Topic": "Los mejores momentos y logros de la comunidad.",
-          "Position": 4,
-          "Permissions": [
-            {
-              "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory", "AddReactions" ],
-              "Deny": [ "SendMessages" ]
-            }
-          ]
-        },
-        {
-          "Name": "🎙️-stage-eventos",
-          "Type": "stage",
-          "Topic": "Stage para eventos, podcasts, AMAs y galas.",
-          "Position": 5,
-          "Permissions": []
         }
       ]
     },
-
     {
-      "_comment": "═══════════════ COMUNIDAD ═══════════════",
-      "Name": "💬 COMUNIDAD",
-      "Position": 2,
-      "Permissions": [
-        {
-          "Target": "✅ Verificado",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
-          "Target": "everyone",
-          "TargetType": "role",
-          "Allow": [],
-          "Deny": [ "ViewChannel" ]
-        }
-      ],
-      "Channels": [
-        {
-          "Name": "💬-general",
-          "Type": "text",
-          "Topic": "Chat general de la comunidad. ¡Respeta las normas!",
-          "Slowmode": 3,
-          "Position": 0,
-          "Permissions": []
-        },
-        {
-          "Name": "🎤-presentaciones",
-          "Type": "forum",
-          "Topic": "Preséntate a la comunidad. ¡Queremos conocerte!",
-          "Position": 1,
-          "ForumTags": [
-            {
-              "Name": "👋 Nuevo",
-              "Emoji": "👋",
-              "ModOnly": false
-            },
-            {
-              "Name": "🎮 Gamer",
-              "Emoji": "🎮",
-              "ModOnly": false
-            },
-            {
-              "Name": "🎨 Artista",
-              "Emoji": "🎨",
-              "ModOnly": false
-            },
-            {
-              "Name": "💻 Dev",
-              "Emoji": "💻",
-              "ModOnly": false
-            },
-            {
-              "Name": "🎵 Músico",
-              "Emoji": "🎵",
-              "ModOnly": false
-            },
-            {
-              "Name": "📺 Streamer",
-              "Emoji": "📺",
-              "ModOnly": false
-            }
-          ],
-          "DefaultLayout": "list",
-          "RequireTag": true,
-          "Permissions": []
-        },
-        {
-          "Name": "❓-pregunta-del-dia",
-          "Type": "text",
-          "Topic": "Responde la pregunta diaria y gana XP extra.",
-          "Slowmode": 30,
-          "Position": 2,
-          "Permissions": []
-        },
-        {
-          "Name": "😂-memes",
-          "Type": "text",
-          "Topic": "Comparte memes. No spam, no NSFW, no político.",
-          "Slowmode": 10,
-          "Position": 3,
-          "Permissions": []
-        },
-        {
-          "Name": "📸-media",
-          "Type": "text",
-          "Topic": "Fotos, clips, arte y contenido visual.",
-          "Slowmode": 30,
-          "Position": 4,
-          "Permissions": []
-        },
-        {
-          "Name": "🎵-musica",
-          "Type": "text",
-          "Topic": "Comparte música, playlists y lo que estás escuchando.",
-          "Position": 5,
-          "Permissions": []
-        },
-        {
-          "Name": "🎂-cumpleaños",
-          "Type": "text",
-          "Topic": "¡Felicita a los miembros en su día especial!",
-          "Position": 6,
-          "Permissions": []
-        },
-        {
-          "Name": "💡-off-topic",
-          "Type": "text",
-          "Topic": "Todo lo que no encaje en otros canales.",
-          "Slowmode": 5,
-          "Position": 7,
-          "Permissions": []
-        },
-        {
-          "Name": "💡-sugerencias",
-          "Type": "forum",
-          "Topic": "Sugiere mejoras para el servidor.",
-          "Position": 8,
-          "ForumTags": [
-            {
-              "Name": "🆕 Nueva",
-              "Emoji": "🆕",
-              "ModOnly": false
-            },
-            {
-              "Name": "🎮 Juegos",
-              "Emoji": "🎮",
-              "ModOnly": false
-            },
-            {
-              "Name": "💬 Comunidad",
-              "Emoji": "💬",
-              "ModOnly": false
-            },
-            {
-              "Name": "🤖 Bots",
-              "Emoji": "🤖",
-              "ModOnly": false
-            },
-            {
-              "Name": "🎨 Diseño",
-              "Emoji": "🎨",
-              "ModOnly": false
-            },
-            {
-              "Name": "✅ Aprobada",
-              "Emoji": "✅",
-              "ModOnly": true
-            },
-            {
-              "Name": "❌ Rechazada",
-              "Emoji": "❌",
-              "ModOnly": true
-            },
-            {
-              "Name": "🔄 En Progreso",
-              "Emoji": "🔄",
-              "ModOnly": true
-            },
-            {
-              "Name": "✨ Implementada",
-              "Emoji": "✨",
-              "ModOnly": true
-            }
-          ],
-          "DefaultLayout": "list",
-          "RequireTag": true,
-          "Permissions": []
-        },
-        {
-          "Name": "🐛-reportes",
-          "Type": "forum",
-          "Topic": "Reporta bugs del servidor o bots.",
-          "Position": 9,
-          "ForumTags": [
-            {
-              "Name": "🔴 Crítico",
-              "Emoji": "🔴",
-              "ModOnly": false
-            },
-            {
-              "Name": "🟡 Medio",
-              "Emoji": "🟡",
-              "ModOnly": false
-            },
-            {
-              "Name": "🟢 Menor",
-              "Emoji": "🟢",
-              "ModOnly": false
-            },
-            {
-              "Name": "🔍 Investigando",
-              "Emoji": "🔍",
-              "ModOnly": true
-            },
-            {
-              "Name": "✅ Resuelto",
-              "Emoji": "✅",
-              "ModOnly": true
-            }
-          ],
-          "DefaultLayout": "list",
-          "RequireTag": true,
-          "Permissions": []
-        }
-      ]
-    },
-
-    {
-      "_comment": "═══════════════ GAMING ═══════════════",
-      "Name": "🎮 GAMING",
-      "Position": 3,
-      "Permissions": [
-        {
-          "Target": "✅ Verificado",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
-          "Target": "everyone",
-          "TargetType": "role",
-          "Allow": [],
-          "Deny": [ "ViewChannel" ]
-        }
-      ],
-      "Channels": [
-        {
-          "Name": "🎮-general-gaming",
-          "Type": "text",
-          "Topic": "Discusión general de videojuegos.",
-          "Position": 0,
-          "Permissions": []
-        },
-        {
-          "Name": "🎯-busco-grupo",
-          "Type": "text",
-          "Topic": "Busca compañeros para jugar. Menciona juego, hora y plataforma.",
-          "Position": 1,
-          "Permissions": []
-        },
-        {
-          "Name": "🏆-clips-gaming",
-          "Type": "text",
-          "Topic": "Comparte tus mejores clips y jugadas épicas.",
-          "Slowmode": 60,
-          "Position": 2,
-          "Permissions": []
-        },
-        {
-          "Name": "🔴-among-us",
-          "Type": "text",
-          "Topic": "Among Us - Organiza partidas y comparte códigos.",
-          "Position": 3,
-          "Permissions": []
-        },
-        {
-          "Name": "⚽-ea-fc-fifa",
-          "Type": "text",
-          "Topic": "EA FC / FIFA - Torneos, 1v1, Pro Clubs, Ultimate Team.",
-          "Position": 4,
-          "Permissions": []
-        },
-        {
-          "Name": "🧱-minecraft",
-          "Type": "text",
-          "Topic": "Minecraft - Survival, Creative, Mods, servidores.",
-          "Position": 5,
-          "Permissions": []
-        },
-        {
-          "Name": "🎯-valorant",
-          "Type": "text",
-          "Topic": "Valorant - Busca team, comparte clips, discute meta.",
-          "Position": 6,
-          "Permissions": []
-        },
-        {
-          "Name": "🏆-league-of-legends",
-          "Type": "text",
-          "Topic": "LoL - Ranked, ARAM, discusión general.",
-          "Position": 7,
-          "Permissions": []
-        },
-        {
-          "Name": "🔫-fortnite",
-          "Type": "text",
-          "Topic": "Fortnite - Squads, Creative, eventos.",
-          "Position": 8,
-          "Permissions": []
-        },
-        {
-          "Name": "🚗-gta-fivem",
-          "Type": "text",
-          "Topic": "GTA V / FiveM - Roleplay, servidores, mods.",
-          "Position": 9,
-          "Permissions": []
-        },
-        {
-          "Name": "🎮-otros-juegos",
-          "Type": "text",
-          "Topic": "Cualquier otro juego que no tenga canal propio.",
-          "Position": 10,
-          "Permissions": []
-        },
-        {
-          "Name": "🎲-casino-minijuegos",
-          "Type": "text",
-          "Topic": "Minijuegos y casino de los bots. ¡Gana coins!",
-          "Position": 11,
-          "Permissions": []
-        }
-      ]
-    },
-
-    {
-      "_comment": "═══════════════ ECONOMÍA ═══════════════",
-      "Name": "💰 ECONOMÍA",
+      "Name": "🏘️ EL VECINDARIO (REGIONES)",
       "Position": 4,
       "Permissions": [
         {
-          "Target": "✅ Verificado",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
           "Target": "everyone",
-          "TargetType": "role",
           "Allow": [],
           "Deny": [ "ViewChannel" ]
         }
       ],
       "Channels": [
         {
-          "Name": "💰-info-economia",
+          "Name": "🇲🇦-zona-marroqui",
           "Type": "text",
-          "Topic": "Cómo funciona la economía del servidor. Lee antes de usar.",
+          "Topic": "Para la gente de Tanger, Casa, Rabat, Nador...",
           "Position": 0,
           "Permissions": [
             {
-              "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-              "Deny": [ "SendMessages" ]
+              "Target": "📍 Tanger - Tetouan",
+              "Allow": [ "ViewChannel" ],
+              "Deny": []
+            },
+            {
+              "Target": "📍 Casablanca - Settat",
+              "Allow": [ "ViewChannel" ],
+              "Deny": []
+            },
+            {
+              "Target": "📍 Rabat - Salé",
+              "Allow": [ "ViewChannel" ],
+              "Deny": []
+            },
+            {
+              "Target": "📍 Nador - Oujda",
+              "Allow": [ "ViewChannel" ],
+              "Deny": []
+            },
+            {
+              "Target": "📍 Marruecos - Otro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": []
             }
           ]
         },
         {
-          "Name": "💸-trabajos",
+          "Name": "🇪🇸-zona-españa",
           "Type": "text",
-          "Topic": "Usa /work, /daily, /weekly, /crime aquí para ganar coins.",
+          "Topic": "Para la gente de Madrid, Barna, el Sur...",
           "Position": 1,
-          "Permissions": []
-        },
-        {
-          "Name": "🛒-tienda",
-          "Type": "text",
-          "Topic": "Compra items, roles y perks con tus coins. Usa /shop.",
-          "Position": 2,
-          "Permissions": []
-        },
-        {
-          "Name": "📊-leaderboard",
-          "Type": "text",
-          "Topic": "Rankings de XP, niveles y coins. ¡Compite por el top!",
-          "Position": 3,
           "Permissions": [
             {
-              "Target": "✅ Verificado",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-              "Deny": [ "SendMessages" ]
+              "Target": "📍 Madrid",
+              "Allow": [ "ViewChannel" ],
+              "Deny": []
+            },
+            {
+              "Target": "📍 Cataluña",
+              "Allow": [ "ViewChannel" ],
+              "Deny": []
+            },
+            {
+              "Target": "📍 Andalucía",
+              "Allow": [ "ViewChannel" ],
+              "Deny": []
+            },
+            {
+              "Target": "📍 España - Otro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": []
+            }
+          ]
+        },
+        {
+          "Name": "🇩🇿-dz-power",
+          "Type": "text",
+          "Topic": "1, 2, 3, Viva L'Algérie.",
+          "Position": 2,
+          "Permissions": [
+            {
+              "Target": "🇩🇿 Argelia",
+              "Allow": [ "ViewChannel" ],
+              "Deny": []
             }
           ]
         }
       ]
     },
-
     {
-      "_comment": "═══════════════ SOPORTE ═══════════════",
-      "Name": "🎫 SOPORTE",
+      "Name": "🎮 CIBER CAFE (JUEGOS)",
       "Position": 5,
       "Permissions": [
         {
-          "Target": "✅ Verificado",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
           "Target": "everyone",
-          "TargetType": "role",
           "Allow": [],
           "Deny": [ "ViewChannel" ]
-        }
-      ],
-      "Channels": [
-        {
-          "Name": "❓-faq",
-          "Type": "text",
-          "Topic": "Preguntas frecuentes. Lee aquí antes de abrir ticket.",
-          "Position": 0,
-          "Permissions": [
-            {
-              "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-              "Deny": [ "SendMessages" ]
-            }
-          ]
         },
         {
-          "Name": "🎫-crear-ticket",
-          "Type": "text",
-          "Topic": "Haz click en el botón para abrir un ticket de soporte.",
-          "Position": 1,
-          "Permissions": [
-            {
-              "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-              "Deny": [ "SendMessages" ]
-            }
-          ]
-        }
-      ]
-    },
-
-    {
-      "_comment": "═══════════════ VOZ ═══════════════",
-      "Name": "🔊 VOZ",
-      "Position": 6,
-      "Permissions": [
+          "Target": "✅ Halal",
+          "Allow": [],
+          "Deny": [ "ViewChannel" ]
+        },
         {
-          "Target": "✅ Verificado",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel", "Connect", "Speak" ],
+          "Target": "🎮 Vicioso",
+          "Allow": [ "ViewChannel", "SendMessages", "Connect", "Speak" ],
           "Deny": []
-        },
-        {
-          "Target": "everyone",
-          "TargetType": "role",
-          "Allow": [],
-          "Deny": [ "ViewChannel", "Connect" ]
-        },
-        {
-          "Target": "🔇 Muted",
-          "TargetType": "role",
-          "Allow": [],
-          "Deny": [ "Speak", "SendMessages", "Connect" ]
         }
       ],
       "Channels": [
         {
-          "Name": "🔊 General",
-          "Type": "voice",
-          "UserLimit": 0,
-          "Bitrate": 96000,
-          "VideoQualityMode": 2,
-          "Position": 0,
-          "Permissions": []
+          "Name": "🎮-lobby-general",
+          "Type": "text",
+          "Topic": "Busca grupo, códigos y organiza partidas aquí.",
+          "Position": 0
         },
         {
-          "Name": "🎮 Gaming 1",
-          "Type": "voice",
-          "UserLimit": 10,
-          "Bitrate": 96000,
+          "Name": "💸-juegos-gratis",
+          "Type": "text",
+          "Topic": "Avisos automáticos de FreeStuff (Epic, Steam).",
           "Position": 1,
-          "Permissions": []
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
+              "Deny": [ "SendMessages" ]
+            }
+          ]
         },
         {
-          "Name": "🎮 Gaming 2",
-          "Type": "voice",
-          "UserLimit": 10,
-          "Bitrate": 96000,
-          "Position": 2,
-          "Permissions": []
-        },
-        {
-          "Name": "🔴 Among Us",
-          "Type": "voice",
-          "UserLimit": 15,
-          "Bitrate": 96000,
-          "Position": 3,
-          "Permissions": []
-        },
-        {
-          "Name": "⚽ FIFA 1v1",
+          "Name": "⚽-campo-fifa",
           "Type": "voice",
           "UserLimit": 2,
           "Bitrate": 96000,
-          "Position": 4,
-          "Permissions": []
+          "Position": 2
         },
         {
-          "Name": "🎵 Música",
+          "Name": "🔫-zona-fortnite",
           "Type": "voice",
-          "UserLimit": 0,
-          "Bitrate": 128000,
-          "Position": 5,
-          "Permissions": []
-        },
-        {
-          "Name": "📺 Watch Party",
-          "Type": "voice",
-          "UserLimit": 25,
+          "UserLimit": 4,
           "Bitrate": 96000,
-          "VideoQualityMode": 2,
-          "Position": 6,
-          "Permissions": []
+          "Position": 3
         },
         {
-          "Name": "☕ Chill",
+          "Name": "🚖-grand-taxi-gta",
           "Type": "voice",
-          "UserLimit": 8,
+          "UserLimit": 5,
           "Bitrate": 96000,
-          "Position": 7,
-          "Permissions": []
+          "Position": 4
         },
         {
-          "Name": "➕ Crear Canal",
+          "Name": "🔴-nave-among-us",
           "Type": "voice",
-          "UserLimit": 1,
-          "Bitrate": 64000,
-          "Position": 8,
-          "Permissions": []
+          "UserLimit": 15,
+          "Bitrate": 96000,
+          "Position": 5
         },
         {
-          "Name": "💤 AFK",
+          "Name": "🧱-mundo-minecraft",
           "Type": "voice",
-          "UserLimit": 0,
-          "Bitrate": 64000,
-          "Position": 9,
-          "Permissions": []
+          "UserLimit": 10,
+          "Bitrate": 96000,
+          "Position": 6
+        },
+        {
+          "Name": "🎯-valorant-ranked",
+          "Type": "voice",
+          "UserLimit": 5,
+          "Bitrate": 96000,
+          "Position": 7
         }
       ]
     },
-
     {
-      "_comment": "═══════════════ VIP LOUNGE ═══════════════",
-      "Name": "💎 VIP LOUNGE",
+      "Name": "💰 ZOCO CENTRAL (DIRHAMS)",
+      "Position": 6,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Allow": [],
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Halal",
+          "Allow": [ "ViewChannel" ],
+          "Deny": []
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "💸-buscavidas",
+          "Type": "text",
+          "Topic": "Trabaja (/work) o roba (/crime) para ganar Dirhams.",
+          "Position": 0
+        },
+        {
+          "Name": "🛒-tienda-negra",
+          "Type": "text",
+          "Topic": "Compra colores y roles con tus Dirhams.",
+          "Position": 1
+        },
+        {
+          "Name": "🎰-casino-haram",
+          "Type": "text",
+          "Topic": "Blackjack, Ruleta y GamesROB. Todo o nada.",
+          "Position": 2
+        },
+        {
+          "Name": "🤖-minijuegos-bots",
+          "Type": "text",
+          "Topic": "Dank Memer, Akinator y otros pasatiempos.",
+          "Position": 3
+        }
+      ]
+    },
+    {
+      "Name": "🎙️ LA TETERIA SPACES",
       "Position": 7,
       "Permissions": [
         {
           "Target": "everyone",
-          "TargetType": "role",
           "Allow": [],
           "Deny": [ "ViewChannel" ]
         },
         {
-          "Target": "💎 Booster",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
-          "Target": "⭐ VIP",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
-          "Target": "💎 Nivel 100",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
-          "Target": "🛡️ Admin",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
+          "Target": "✅ Halal",
+          "Allow": [ "ViewChannel", "Connect", "Speak" ],
           "Deny": []
         }
       ],
       "Channels": [
         {
-          "Name": "👑-vip-chat",
-          "Type": "text",
-          "Topic": "Chat exclusivo para VIPs, Boosters y Leyendas.",
-          "Position": 0,
-          "Permissions": []
-        },
-        {
-          "Name": "🎁-perks-info",
-          "Type": "text",
-          "Topic": "Información de beneficios VIP y cómo obtenerlos.",
-          "Position": 1,
-          "Permissions": [
-            {
-              "Target": "everyone",
-              "TargetType": "role",
-              "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-              "Deny": [ "SendMessages" ]
-            }
-          ]
-        },
-        {
-          "Name": "🔊 VIP Lounge",
+          "Name": "☕ La Terraza",
           "Type": "voice",
           "UserLimit": 0,
-          "Bitrate": 128000,
+          "Position": 0
+        },
+        {
+          "Name": "⚽ Tertulia El Chiringuito",
+          "Type": "voice",
+          "UserLimit": 15,
+          "Position": 1
+        },
+        {
+          "Name": "📺 Cine Pirata",
+          "Type": "voice",
+          "UserLimit": 0,
           "VideoQualityMode": 2,
-          "Position": 2,
-          "Permissions": []
+          "Position": 2
+        },
+        {
+          "Name": "🎵 Rai & Trap",
+          "Type": "voice",
+          "UserLimit": 0,
+          "Position": 3
+        },
+        {
+          "Name": "➕ Crea tu Space",
+          "Type": "voice",
+          "UserLimit": 1,
+          "Position": 4
+        },
+        {
+          "Name": "💤 Siesta",
+          "Type": "voice",
+          "UserLimit": 0,
+          "Position": 5
         }
       ]
     },
-
     {
-      "_comment": "═══════════════ STAFF ═══════════════",
-      "Name": "🛠️ STAFF",
+      "Name": "🎫 OFICINA DE QUEJAS",
       "Position": 8,
-      "Permissions": [
-        {
-          "Target": "everyone",
-          "TargetType": "role",
-          "Allow": [],
-          "Deny": [ "ViewChannel" ]
-        },
-        {
-          "Target": "🤝 Support",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
-          "Target": "🔧 Mod",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
-          "Target": "🎛️ Event Manager",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
-          "Target": "🛡️ Admin",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
-          "Target": "👑 Owner",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        }
-      ],
       "Channels": [
         {
-          "Name": "📋-staff-general",
+          "Name": "📩-reclamaciones",
           "Type": "text",
-          "Topic": "Chat general del staff.",
-          "Position": 0,
-          "Permissions": []
+          "Topic": "Abre ticket para hablar con el Makhzen (Staff).",
+          "Position": 0
         },
         {
-          "Name": "📝-mod-logs",
-          "Type": "text",
-          "Topic": "Logs de moderación (kicks, bans, warns, timeouts).",
-          "Position": 1,
-          "Permissions": []
-        },
-        {
-          "Name": "🚨-automod-logs",
-          "Type": "text",
-          "Topic": "Logs automáticos de AutoMod y filtros.",
-          "Position": 2,
-          "Permissions": []
-        },
-        {
-          "Name": "👋-join-leave-logs",
-          "Type": "text",
-          "Topic": "Registro de entradas y salidas del servidor.",
-          "Position": 3,
-          "Permissions": []
-        },
-        {
-          "Name": "📊-server-stats",
-          "Type": "text",
-          "Topic": "Estadísticas y analytics del servidor.",
-          "Position": 4,
-          "Permissions": []
-        },
-        {
-          "Name": "🎫-tickets-log",
-          "Type": "text",
-          "Topic": "Transcripts de tickets cerrados.",
-          "Position": 5,
-          "Permissions": []
-        },
-        {
-          "Name": "🧠-planificacion",
+          "Name": "🗳️-majlis-del-pueblo",
           "Type": "forum",
-          "Topic": "Ideas, eventos y planificación del servidor.",
-          "Position": 6,
+          "Topic": "Foro de sugerencias y quejas. El pueblo habla.",
+          "Position": 1,
           "ForumTags": [
             {
               "Name": "💡 Idea",
               "Emoji": "💡",
-              "ModOnly": false
-            },
-            {
-              "Name": "📅 Evento",
-              "Emoji": "📅",
               "ModOnly": false
             },
             {
@@ -929,131 +536,55 @@
               "ModOnly": false
             },
             {
-              "Name": "🚨 Urgente",
+              "Name": "🚨 Queja",
               "Emoji": "🚨",
               "ModOnly": false
             },
             {
-              "Name": "💬 Discusión",
-              "Emoji": "💬",
-              "ModOnly": false
+              "Name": "✅ Aprobado",
+              "Emoji": "✅",
+              "ModOnly": true
             },
             {
-              "Name": "✅ Hecho",
-              "Emoji": "✅",
-              "ModOnly": false
+              "Name": "❌ Denegado",
+              "Emoji": "❌",
+              "ModOnly": true
             }
-          ],
-          "DefaultLayout": "list",
-          "Permissions": []
-        },
-        {
-          "Name": "📋-sanciones",
-          "Type": "text",
-          "Topic": "Registro manual de sanciones aplicadas.",
-          "Position": 7,
-          "Permissions": []
-        },
-        {
-          "Name": "🤖-bot-commands",
-          "Type": "text",
-          "Topic": "Pruebas de comandos de bots. Spam permitido.",
-          "Position": 8,
-          "Permissions": []
-        },
-        {
-          "Name": "🔊 Staff Voice",
-          "Type": "voice",
-          "UserLimit": 0,
-          "Bitrate": 96000,
-          "Position": 9,
-          "Permissions": []
+          ]
         }
       ]
     },
-
     {
-      "_comment": "═══════════════ ADMIN ONLY ═══════════════",
-      "Name": "🔒 ADMIN",
+      "Name": "🛠️ EL MAKHZEN (PRIVADO)",
       "Position": 9,
       "Permissions": [
         {
           "Target": "everyone",
-          "TargetType": "role",
           "Allow": [],
           "Deny": [ "ViewChannel" ]
         },
         {
-          "Target": "🛡️ Admin",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
-        },
-        {
-          "Target": "👑 Owner",
-          "TargetType": "role",
+          "Target": "🛡️ Seguridad",
           "Allow": [ "ViewChannel" ],
           "Deny": []
         }
       ],
       "Channels": [
         {
-          "Name": "🔐-admin-chat",
+          "Name": "👮-comisaria",
           "Type": "text",
-          "Topic": "Discusiones confidenciales de administración.",
-          "Position": 0,
-          "Permissions": []
+          "Position": 0
         },
         {
-          "Name": "💼-decisiones",
+          "Name": "📝-logs-sanciones",
           "Type": "text",
-          "Topic": "Decisiones importantes del servidor.",
-          "Position": 1,
-          "Permissions": []
+          "Position": 1
         },
         {
-          "Name": "🔑-bot-tokens",
+          "Name": "⚙️-config-bots",
           "Type": "text",
-          "Topic": "Tokens, contraseñas y datos sensibles. NO COMPARTIR.",
-          "Position": 2,
-          "Permissions": []
-        }
-      ]
-    },
-
-    {
-      "_comment": "═══════════════ ARCHIVO ═══════════════",
-      "Name": "🗄️ ARCHIVO",
-      "Position": 10,
-      "Permissions": [
-        {
-          "Target": "everyone",
-          "TargetType": "role",
-          "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-          "Deny": [ "SendMessages" ]
-        }
-      ],
-      "Channels": [
-        {
-          "Name": "📦-eventos-pasados",
-          "Type": "text",
-          "Topic": "Archivo de eventos anteriores.",
-          "Position": 0,
-          "Permissions": []
-        },
-        {
-          "Name": "📦-torneos-pasados",
-          "Type": "text",
-          "Topic": "Resultados de torneos finalizados.",
-          "Position": 1,
-          "Permissions": []
-        },
-        {
-          "Name": "📦-gala-2025",
-          "Type": "text",
-          "Topic": "Archivo del evento Gala 2025.",
-          "Position": 2,
-          "Permissions": []
+          "Topic": "Canal secreto para configurar bots.",
+          "Position": 2
         }
       ]
     }
