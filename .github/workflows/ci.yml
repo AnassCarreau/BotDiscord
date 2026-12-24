@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Validar plantillas
+        run: dotnet run --project DiscordServerSetup.csproj -- validar
+      - name: Pruebas
+        run: dotnet test DiscordServerSetup.sln
+      - name: Imagen de Docker
+        run: docker build -t botdiscord .

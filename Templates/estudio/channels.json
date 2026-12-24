@@ -1,0 +1,396 @@
+{
+  "Categories": [
+    {
+      "Name": "📌 INFORMACIÓN",
+      "Position": 0,
+      "Permissions": [
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "👋-bienvenida",
+          "Type": "text",
+          "Topic": "Entradas y salidas.",
+          "Position": 0,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "✅-verificación",
+          "Type": "text",
+          "Topic": "Verifícate para acceder al servidor.",
+          "Position": 1,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            },
+            {
+              "Target": "✅ Miembro",
+              "Deny": [ "ViewChannel" ]
+            }
+          ]
+        },
+        {
+          "Name": "📜-normas",
+          "Type": "text",
+          "Topic": "Léelas antes de participar.",
+          "Position": 2,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "📢-anuncios",
+          "Type": "announcement",
+          "Topic": "Novedades importantes.",
+          "Position": 3,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "🎭-roles",
+          "Type": "text",
+          "Topic": "Elige tus roles y avisos.",
+          "Position": 4,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Deny": [ "ViewChannel", "SendMessages", "CreatePublicThreads" ]
+            },
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "💬 PATIO",
+      "Position": 1,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "💬-general",
+          "Type": "text",
+          "Topic": "Descansa un rato.",
+          "Position": 0
+        },
+        {
+          "Name": "🎉-logros",
+          "Type": "text",
+          "Topic": "¿Has aprobado? Cuéntalo.",
+          "Position": 1
+        },
+        {
+          "Name": "🎂-cumpleaños",
+          "Type": "text",
+          "Topic": "Guarda el tuyo con /cumple guardar.",
+          "Position": 2
+        },
+        {
+          "Name": "🤖-comandos",
+          "Type": "text",
+          "Topic": "Consulta tu nivel con /nivel.",
+          "Position": 3
+        }
+      ]
+    },
+    {
+      "Name": "📚 ESTUDIO",
+      "Position": 2,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "❓-dudas",
+          "Type": "forum",
+          "Topic": "Una publicación por duda. Explica qué has intentado.",
+          "RequireTag": true,
+          "ForumTags": [
+            {
+              "Name": "Matemáticas",
+              "Emoji": "📐"
+            },
+            {
+              "Name": "Ciencias",
+              "Emoji": "🧪"
+            },
+            {
+              "Name": "Informática",
+              "Emoji": "💻"
+            },
+            {
+              "Name": "Historia",
+              "Emoji": "📜"
+            },
+            {
+              "Name": "Idiomas",
+              "Emoji": "🗣️"
+            },
+            {
+              "Name": "Lengua",
+              "Emoji": "✍️"
+            },
+            {
+              "Name": "Derecho",
+              "Emoji": "⚖️"
+            },
+            {
+              "Name": "Economía",
+              "Emoji": "📈"
+            },
+            {
+              "Name": "Resuelta",
+              "Emoji": "✅"
+            }
+          ],
+          "Position": 0
+        },
+        {
+          "Name": "📂-apuntes",
+          "Type": "forum",
+          "Topic": "Comparte apuntes propios, con su materia.",
+          "ForumTags": [
+            {
+              "Name": "Matemáticas",
+              "Emoji": "📐"
+            },
+            {
+              "Name": "Ciencias",
+              "Emoji": "🧪"
+            },
+            {
+              "Name": "Informática",
+              "Emoji": "💻"
+            },
+            {
+              "Name": "Historia",
+              "Emoji": "📜"
+            },
+            {
+              "Name": "Idiomas",
+              "Emoji": "🗣️"
+            },
+            {
+              "Name": "Lengua",
+              "Emoji": "✍️"
+            },
+            {
+              "Name": "Derecho",
+              "Emoji": "⚖️"
+            },
+            {
+              "Name": "Economía",
+              "Emoji": "📈"
+            }
+          ],
+          "Position": 1
+        },
+        {
+          "Name": "🔗-recursos",
+          "Type": "text",
+          "Topic": "Páginas, vídeos y herramientas útiles.",
+          "Position": 2
+        },
+        {
+          "Name": "🗓️-exámenes",
+          "Type": "text",
+          "Topic": "Fechas y organización.",
+          "Position": 3
+        }
+      ]
+    },
+    {
+      "Name": "🎧 SALAS",
+      "Position": 3,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "➕ Crear grupo",
+          "Type": "voice",
+          "UserLimit": 1,
+          "Position": 0
+        },
+        {
+          "Name": "🤫 Biblioteca en silencio",
+          "Type": "voice",
+          "Position": 1,
+          "Permissions": [
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "Speak", "UseSoundboard" ]
+            }
+          ]
+        },
+        {
+          "Name": "🗣️ Estudio en grupo",
+          "Type": "voice",
+          "UserLimit": 10,
+          "Position": 2
+        },
+        {
+          "Name": "🎤 Clases y charlas",
+          "Type": "stage",
+          "Position": 3
+        },
+        {
+          "Name": "💤 Ausente",
+          "Type": "voice",
+          "Position": 4
+        }
+      ]
+    },
+    {
+      "Name": "🎫 SOPORTE",
+      "Position": 4,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "📩-tickets",
+          "Type": "text",
+          "Topic": "Habla en privado con el equipo.",
+          "Position": 0,
+          "Permissions": [
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "💡-sugerencias",
+          "Type": "forum",
+          "Topic": "Propón ideas y vota con 👍 o 👎.",
+          "ForumTags": [
+            {
+              "Name": "Idea",
+              "Emoji": "💡"
+            },
+            {
+              "Name": "Problema",
+              "Emoji": "🐛"
+            },
+            {
+              "Name": "Aprobada",
+              "Emoji": "✅",
+              "ModOnly": true
+            },
+            {
+              "Name": "Descartada",
+              "Emoji": "❌",
+              "ModOnly": true
+            }
+          ],
+          "Position": 1
+        }
+      ]
+    },
+    {
+      "Name": "🛠️ EQUIPO",
+      "Position": 5,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🛡️ Moderación",
+          "Allow": [ "ViewChannel" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "👮-equipo",
+          "Type": "text",
+          "Topic": "Conversación del equipo y avisos del bot.",
+          "Position": 0
+        },
+        {
+          "Name": "📝-registro",
+          "Type": "text",
+          "Topic": "Todo lo que pasa en el servidor.",
+          "Position": 1
+        },
+        {
+          "Name": "⚙️-bots",
+          "Type": "text",
+          "Topic": "Instalador de bots externos.",
+          "Position": 2
+        }
+      ]
+    }
+  ]
+}

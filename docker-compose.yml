@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    # Para probar cambios en las plantillas sin reconstruir la imagen
+    volumes:
+      - bot-data:/data
+      - ./Templates:/app/Templates:ro
+
+volumes:
+  bot-data:

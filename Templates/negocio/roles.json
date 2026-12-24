@@ -1,0 +1,131 @@
+{
+  "Roles": [
+    {
+      "Name": "👑 Dueño",
+      "Color": "#F1C40F",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 200,
+      "Category": "Staff",
+      "Description": "Quien manda aquí",
+      "Permissions": [ "Administrator" ]
+    },
+    {
+      "Name": "🛠️ Administración",
+      "Color": "#E74C3C",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 199,
+      "Category": "Staff",
+      "Description": "Gestiona el servidor",
+      "Permissions": [ "Administrator" ]
+    },
+    {
+      "Name": "🛡️ Moderación",
+      "Color": "#3498DB",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 198,
+      "Category": "Staff",
+      "Description": "Cuida de la convivencia",
+      "Permissions": [
+        "ManageMessages",
+        "ManageThreads",
+        "KickMembers",
+        "BanMembers",
+        "ModerateMembers",
+        "MuteMembers",
+        "MoveMembers",
+        "ManageNicknames",
+        "ManageEvents",
+        "ViewAuditLog"
+      ]
+    },
+    {
+      "Name": "🎧 Soporte",
+      "Color": "#1ABC9C",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 197,
+      "Category": "Especiales",
+      "Description": "Atiende los tickets",
+      "Permissions": []
+    },
+    {
+      "Name": "🎂 Cumpleaños",
+      "Color": "#FF69B4",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 196,
+      "Category": "Especiales",
+      "Description": "Hoy es su día",
+      "Permissions": []
+    },
+    {
+      "Name": "✅ Miembro",
+      "Color": "#2ECC71",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 195,
+      "Category": "Miembros",
+      "Description": "Miembro verificado",
+      "Permissions": []
+    },
+    {
+      "Name": "⭐ Cliente",
+      "Color": "#F1C40F",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 194,
+      "Category": "Clientes",
+      "Permissions": []
+    },
+    {
+      "Name": "🤝 Socio",
+      "Color": "#9B59B6",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 193,
+      "Category": "Clientes",
+      "Permissions": []
+    },
+    {
+      "Name": "🔔 Novedades",
+      "Color": "#3498DB",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 192,
+      "Category": "Avisos",
+      "Permissions": []
+    },
+    {
+      "Name": "💸 Ofertas",
+      "Color": "#2ECC71",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 191,
+      "Category": "Avisos",
+      "Permissions": []
+    },
+    {
+      "Name": "🤖 Bots",
+      "Color": "#7289DA",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 190,
+      "Category": "Sistema",
+      "Description": "Rol de los bots externos",
+      "Permissions": []
+    },
+    {
+      "Name": "🔇 Silenciado",
+      "Color": "#2C2F33",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 189,
+      "Category": "Sistema",
+      "Description": "No puede escribir ni hablar",
+      "Permissions": []
+    }
+  ]
+}

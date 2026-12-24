@@ -1,0 +1,363 @@
+{
+  "Name": "El Barrio",
+  "Description": "Comunidad con humor marroquí-español: regiones, zoco, tetería y mezquita",
+  "Emoji": "🕌",
+  "Color": "#C1272D",
+  "TimeZone": "Europe/Madrid",
+  "Server": {
+    "Community": true,
+    "Locale": "es-ES",
+    "VerificationLevel": "Medium",
+    "RulesChannel": "📜-constitucion",
+    "UpdatesChannel": "👮-comisaria",
+    "AfkChannel": "💤 Siesta",
+    "AfkTimeoutSeconds": 900,
+    "OwnerRole": "👑 Jeque",
+    "BotRole": "🤖 Bots",
+    "MutedRole": "🚫 Haram (Muted)",
+    "EveryonePermissions": [
+      "ViewChannel",
+      "SendMessages",
+      "SendMessagesInThreads",
+      "CreatePublicThreads",
+      "EmbedLinks",
+      "AttachFiles",
+      "AddReactions",
+      "UseExternalEmojis",
+      "UseExternalStickers",
+      "ReadMessageHistory",
+      "SendVoiceMessages",
+      "SendPolls",
+      "UseApplicationCommands",
+      "ChangeNickname",
+      "Connect",
+      "Speak",
+      "Stream",
+      "UseVAD",
+      "UseSoundboard",
+      "RequestToSpeak",
+      "StartEmbeddedActivities"
+    ],
+    "WelcomeScreen": {
+      "Description": "El barrio donde todos son primos. Saca el pasaporte y entra.",
+      "Channels": [
+        {
+          "Channel": "✅-passport",
+          "Description": "Verifícate para entrar",
+          "Emoji": "✅"
+        },
+        {
+          "Channel": "📜-constitucion",
+          "Description": "Las leyes del barrio",
+          "Emoji": "📜"
+        },
+        {
+          "Channel": "📢-minarete",
+          "Description": "Noticias importantes",
+          "Emoji": "📢"
+        },
+        {
+          "Channel": "🎁-sadaqa-sorteos",
+          "Description": "Sorteos",
+          "Emoji": "🎁"
+        }
+      ]
+    }
+  },
+  "Features": {
+    "Welcome": {
+      "Channel": "👋-aduana",
+      "Title": "🛂 Control de fronteras",
+      "Message": "¡Salam, {usuario}! Bienvenido a **{servidor}**.\nSaca el pasaporte en ✅-passport y lee la constitución antes de montar jaleo.",
+      "Goodbye": "🚪 **{nombre}** ha cruzado la frontera. Que le vaya bien."
+    },
+    "Rules": {
+      "Channel": "📜-constitucion",
+      "Title": "📜 La constitución del barrio",
+      "Message": "**1.** Respeto a todos. Nada de racismo, machismo ni insultos a la religión de nadie.\n**2.** El beef, con argumentos y en 🔥-beef.\n**3.** Prohibido el spam, las estafas y las invitaciones a otros servidores.\n**4.** Nada de contenido sexual, violento ni ilegal.\n**5.** No publiques datos personales de otras personas.\n**6.** Lo que diga El Makhzen va a misa. ¿Quejas? En 📩-reclamaciones.\n\nTres avisos: una hora callado. Cinco: un día. Siete: fuera del barrio."
+    },
+    "Verification": {
+      "Channel": "✅-passport",
+      "Title": "✅ Saca tu pasaporte",
+      "Message": "Pulsa el botón y resuelve la suma. En cuanto aciertes, se abre la frontera.",
+      "Role": "✅ Halal",
+      "Button": "Sacar pasaporte",
+      "MinAccountAgeDays": 3,
+      "Captcha": true
+    },
+    "SelfRoles": {
+      "Channel": "🎭-roles",
+      "Title": "🎭 ¿Quién eres tú?",
+      "Message": "Elige en los menús. Puedes cambiarlo cuando quieras; deja un menú vacío para quitarte sus roles.",
+      "Groups": [
+        {
+          "Id": "region",
+          "Title": "📍 ¿De dónde eres?",
+          "Max": 1,
+          "Roles": [
+            "📍 Tanger - Tetouan",
+            "📍 Casablanca - Settat",
+            "📍 Rabat - Salé",
+            "📍 Nador - Oujda",
+            "📍 Marruecos - Otro",
+            "📍 Madrid",
+            "📍 Cataluña",
+            "📍 Andalucía",
+            "📍 España - Otro",
+            "🇩🇿 Argelia"
+          ]
+        },
+        {
+          "Id": "identidad",
+          "Title": "🚻 Identidad",
+          "Max": 1,
+          "Roles": [ "🚹 Rajel", "🚺 Sultana" ]
+        },
+        {
+          "Id": "juegos",
+          "Title": "🎮 Acceso al Ciber Café",
+          "Roles": [ "🎮 Vicioso" ]
+        },
+        {
+          "Id": "avisos",
+          "Title": "🔔 La campanita: ¿qué te avisamos?",
+          "Roles": [
+            "🔔 Campanita General",
+            "🎉 La Hafla (Eventos)",
+            "🏆 La Champions (Torneos)",
+            "🎁 El Gordo (Sorteos)",
+            "⚽ Ultras Fútbol",
+            "📢 Chisme y Salseo",
+            "💸 Chollos",
+            "🎰 Ludópatas"
+          ]
+        }
+      ]
+    },
+    "Levels": {
+      "AnnounceChannel": "🐦-tuit-line",
+      "XpMin": 15,
+      "XpMax": 25,
+      "CooldownSeconds": 60,
+      "VoiceXpPerMinute": 5,
+      "StackRoles": false,
+      "Rewards": [
+        {
+          "Level": 0,
+          "Role": "🤖 NPC (Lvl 0)"
+        },
+        {
+          "Level": 5,
+          "Role": "🛂 Sin Papeles (Lvl 5)"
+        },
+        {
+          "Level": 10,
+          "Role": "🚬 Amego Segarro (Lvl 10)"
+        },
+        {
+          "Level": 20,
+          "Role": "🤝 Primo (Lvl 20)"
+        },
+        {
+          "Level": 30,
+          "Role": "🫂 Khouya (Lvl 30)"
+        },
+        {
+          "Level": 50,
+          "Role": "🏎️ El Patron (Lvl 50)"
+        },
+        {
+          "Level": 100,
+          "Role": "🕌 El Sultan (Lvl 100)"
+        }
+      ]
+    },
+    "Economy": {
+      "Currency": "Dirhams",
+      "Symbol": "💵",
+      "WorkPhrases": [
+        "Has vendido té en la terraza.",
+        "Has cargado cajas en el zoco.",
+        "Has conducido el grand taxi toda la mañana.",
+        "Has regateado con un turista y has ganado.",
+        "Has arreglado tres móviles en el locutorio.",
+        "Has preparado msemen para medio barrio."
+      ],
+      "Shop": [
+        {
+          "Role": "🎨 Flow Rojo",
+          "Price": 5000,
+          "Group": "color"
+        },
+        {
+          "Role": "🎨 Flow Azul",
+          "Price": 5000,
+          "Group": "color"
+        },
+        {
+          "Role": "🎨 Flow Verde",
+          "Price": 5000,
+          "Group": "color"
+        },
+        {
+          "Role": "🎨 Flow Dorado",
+          "Price": 15000,
+          "Group": "color"
+        },
+        {
+          "Role": "🎨 Flow Negro",
+          "Price": 15000,
+          "Group": "color"
+        },
+        {
+          "Role": "💸 Millonario",
+          "Price": 1000000,
+          "Description": "Puro flexeo"
+        }
+      ]
+    },
+    "Tickets": {
+      "Channel": "📩-reclamaciones",
+      "Title": "📩 Ventanilla de reclamaciones",
+      "Message": "Abre un ticket para hablar en privado con El Makhzen. Solo lo veréis tú y el equipo.",
+      "Category": "🎫 OFICINA DE QUEJAS",
+      "StaffRoles": [ "🛡️ Seguridad" ],
+      "Types": [
+        {
+          "Id": "ayuda",
+          "Label": "Necesito ayuda",
+          "Emoji": "❓"
+        },
+        {
+          "Id": "denuncia",
+          "Label": "Denunciar a alguien",
+          "Emoji": "🚨"
+        },
+        {
+          "Id": "otro",
+          "Label": "Otra cosa",
+          "Emoji": "💬"
+        }
+      ]
+    },
+    "TempVoice": {
+      "HubChannel": "➕ Crea tu Space",
+      "NameFormat": "🎙️ Space de {nombre}"
+    },
+    "Confessions": {
+      "Channel": "🕵️-confesiones",
+      "Title": "🕵️ Confesionario",
+      "Message": "Suelta lo que llevas dentro. Nadie sabrá que has sido tú: ni siquiera el equipo.",
+      "CooldownSeconds": 120
+    },
+    "Giveaways": {
+      "Channel": "🎁-sadaqa-sorteos",
+      "PingRole": "🎁 El Gordo (Sorteos)"
+    },
+    "Birthdays": {
+      "Channel": "🎂-fiesta-cumpleaños",
+      "Role": "🎂 Mabrouk (Cumpleañero)",
+      "Message": "🎂 ¡Mabrouk, {usuario}! Hoy es tu día. ¡Que alguien traiga los dulces! 🎉"
+    },
+    "Suggestions": {
+      "ForumChannel": "🗳️-majlis-del-pueblo"
+    },
+    "Logs": {
+      "Channel": "📝-logs-sanciones"
+    },
+    "Moderation": {
+      "WarnActions": [
+        {
+          "Count": 3,
+          "Action": "timeout",
+          "Minutes": 60
+        },
+        {
+          "Count": 5,
+          "Action": "timeout",
+          "Minutes": 1440
+        },
+        {
+          "Count": 7,
+          "Action": "kick"
+        }
+      ]
+    },
+    "AutoMod": {
+      "MentionLimit": 6,
+      "ExemptRoles": [ "👑 Jeque", "👳‍♂️ Gran Visir", "🛡️ Seguridad" ]
+    },
+    "AntiRaid": {
+      "Joins": 10,
+      "Seconds": 10,
+      "PauseInvitesMinutes": 60
+    },
+    "MemberCounter": {
+      "Channel": "👥 Miembros",
+      "Format": "👥 Vecinos: {miembros}"
+    },
+    "FreeGames": {
+      "Channel": "💸-juegos-gratis",
+      "PingRole": "💸 Chollos"
+    },
+    "PrayerTimes": {
+      "Channel": "🕌-athan",
+      "Cities": [
+        {
+          "City": "Madrid",
+          "Country": "Spain",
+          "Notify": true
+        },
+        {
+          "City": "Barcelona",
+          "Country": "Spain"
+        },
+        {
+          "City": "Casablanca",
+          "Country": "Morocco",
+          "Notify": true
+        },
+        {
+          "City": "Tangier",
+          "Country": "Morocco"
+        },
+        {
+          "City": "Algiers",
+          "Country": "Algeria"
+        }
+      ]
+    },
+    "DailyVerse": {
+      "Channel": "📖-recitaciones",
+      "Hour": 9,
+      "Edition": "es.cortes"
+    }
+  },
+  "BotsChannel": "⚙️-config-bots",
+  "Bots": [
+    {
+      "Id": "jockie-music",
+      "Channels": [ "🎵 Rai & Trap", "🤖-minijuegos-bots" ]
+    },
+    {
+      "Id": "dank-memer",
+      "Channels": [ "🤖-minijuegos-bots" ]
+    },
+    {
+      "Id": "statbot",
+      "Channels": [ "⚙️-config-bots" ]
+    },
+    {
+      "Id": "disboard",
+      "Channels": [ "🤖-minijuegos-bots" ]
+    },
+    {
+      "Id": "carl-bot",
+      "Channels": [ "⚙️-config-bots" ]
+    },
+    {
+      "Id": "wick",
+      "Channels": [ "📝-logs-sanciones" ]
+    }
+  ]
+}

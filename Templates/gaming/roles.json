@@ -1,0 +1,339 @@
+{
+  "Roles": [
+    {
+      "Name": "👑 Dueño",
+      "Color": "#F1C40F",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 200,
+      "Category": "Staff",
+      "Description": "Quien manda aquí",
+      "Permissions": [ "Administrator" ]
+    },
+    {
+      "Name": "🛠️ Administración",
+      "Color": "#E74C3C",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 199,
+      "Category": "Staff",
+      "Description": "Gestiona el servidor",
+      "Permissions": [ "Administrator" ]
+    },
+    {
+      "Name": "🛡️ Moderación",
+      "Color": "#3498DB",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 198,
+      "Category": "Staff",
+      "Description": "Cuida de la convivencia",
+      "Permissions": [
+        "ManageMessages",
+        "ManageThreads",
+        "KickMembers",
+        "BanMembers",
+        "ModerateMembers",
+        "MuteMembers",
+        "MoveMembers",
+        "ManageNicknames",
+        "ManageEvents",
+        "ViewAuditLog"
+      ]
+    },
+    {
+      "Name": "🎖️ Capitán",
+      "Color": "#E91E63",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 197,
+      "Category": "Especiales",
+      "Description": "Lidera un equipo",
+      "Permissions": []
+    },
+    {
+      "Name": "🎥 Streamer",
+      "Color": "#9146FF",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 196,
+      "Category": "Especiales",
+      "Description": "Retransmite en directo",
+      "Permissions": []
+    },
+    {
+      "Name": "🎂 Cumpleaños",
+      "Color": "#FF69B4",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 195,
+      "Category": "Especiales",
+      "Description": "Hoy es su día",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Rojo",
+      "Color": "#E74C3C",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 194,
+      "Category": "Tienda",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Azul",
+      "Color": "#3498DB",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 193,
+      "Category": "Tienda",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Verde",
+      "Color": "#2ECC71",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 192,
+      "Category": "Tienda",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Morado",
+      "Color": "#9B59B6",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 191,
+      "Category": "Tienda",
+      "Permissions": []
+    },
+    {
+      "Name": "🎨 Dorado",
+      "Color": "#F1C40F",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 190,
+      "Category": "Tienda",
+      "Permissions": []
+    },
+    {
+      "Name": "💠 Leyenda (Nv. 50)",
+      "Color": "#9B59B6",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 189,
+      "Category": "Niveles",
+      "Permissions": []
+    },
+    {
+      "Name": "🔥 Élite (Nv. 30)",
+      "Color": "#E67E22",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 188,
+      "Category": "Niveles",
+      "Permissions": []
+    },
+    {
+      "Name": "⚔️ Veterano (Nv. 20)",
+      "Color": "#F1C40F",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 187,
+      "Category": "Niveles",
+      "Permissions": []
+    },
+    {
+      "Name": "🎯 Jugador (Nv. 10)",
+      "Color": "#1ABC9C",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 186,
+      "Category": "Niveles",
+      "Permissions": []
+    },
+    {
+      "Name": "🌱 Aprendiz (Nv. 5)",
+      "Color": "#95A5A6",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 185,
+      "Category": "Niveles",
+      "Permissions": []
+    },
+    {
+      "Name": "✅ Miembro",
+      "Color": "#2ECC71",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 184,
+      "Category": "Miembros",
+      "Description": "Miembro verificado",
+      "Permissions": []
+    },
+    {
+      "Name": "🔫 Valorant",
+      "Color": "#FF4655",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 183,
+      "Category": "Juegos",
+      "Permissions": []
+    },
+    {
+      "Name": "🧱 Minecraft",
+      "Color": "#6AA84F",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 182,
+      "Category": "Juegos",
+      "Permissions": []
+    },
+    {
+      "Name": "🏝️ Fortnite",
+      "Color": "#9D4DFF",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 181,
+      "Category": "Juegos",
+      "Permissions": []
+    },
+    {
+      "Name": "⚽ EA FC",
+      "Color": "#00A651",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 180,
+      "Category": "Juegos",
+      "Permissions": []
+    },
+    {
+      "Name": "🚗 GTA",
+      "Color": "#F39C12",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 179,
+      "Category": "Juegos",
+      "Permissions": []
+    },
+    {
+      "Name": "🐉 League of Legends",
+      "Color": "#C89B3C",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 178,
+      "Category": "Juegos",
+      "Permissions": []
+    },
+    {
+      "Name": "💣 Counter-Strike",
+      "Color": "#DE9B35",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 177,
+      "Category": "Juegos",
+      "Permissions": []
+    },
+    {
+      "Name": "🖥️ PC",
+      "Color": "#95A5A6",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 176,
+      "Category": "Plataformas",
+      "Permissions": []
+    },
+    {
+      "Name": "🎮 PlayStation",
+      "Color": "#2E6DB4",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 175,
+      "Category": "Plataformas",
+      "Permissions": []
+    },
+    {
+      "Name": "🟢 Xbox",
+      "Color": "#107C10",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 174,
+      "Category": "Plataformas",
+      "Permissions": []
+    },
+    {
+      "Name": "🔴 Nintendo",
+      "Color": "#E60012",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 173,
+      "Category": "Plataformas",
+      "Permissions": []
+    },
+    {
+      "Name": "📱 Móvil",
+      "Color": "#1ABC9C",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 172,
+      "Category": "Plataformas",
+      "Permissions": []
+    },
+    {
+      "Name": "🔔 Anuncios",
+      "Color": "#9B59B6",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 171,
+      "Category": "Avisos",
+      "Permissions": []
+    },
+    {
+      "Name": "🏆 Torneos",
+      "Color": "#F1C40F",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 170,
+      "Category": "Avisos",
+      "Permissions": []
+    },
+    {
+      "Name": "🎁 Sorteos",
+      "Color": "#00BCD4",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 169,
+      "Category": "Avisos",
+      "Permissions": []
+    },
+    {
+      "Name": "🆓 Juegos gratis",
+      "Color": "#2ECC71",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 168,
+      "Category": "Avisos",
+      "Permissions": []
+    },
+    {
+      "Name": "🤖 Bots",
+      "Color": "#7289DA",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 167,
+      "Category": "Sistema",
+      "Description": "Rol de los bots externos",
+      "Permissions": []
+    },
+    {
+      "Name": "🔇 Silenciado",
+      "Color": "#2C2F33",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 166,
+      "Category": "Sistema",
+      "Description": "No puede escribir ni hablar",
+      "Permissions": []
+    }
+  ]
+}

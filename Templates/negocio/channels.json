@@ -1,0 +1,342 @@
+{
+  "Categories": [
+    {
+      "Name": "📌 INFORMACIÓN",
+      "Position": 0,
+      "Permissions": [
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "👋-bienvenida",
+          "Type": "text",
+          "Topic": "Entradas y salidas.",
+          "Position": 0,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "✅-verificación",
+          "Type": "text",
+          "Topic": "Verifícate para acceder al servidor.",
+          "Position": 1,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            },
+            {
+              "Target": "✅ Miembro",
+              "Deny": [ "ViewChannel" ]
+            }
+          ]
+        },
+        {
+          "Name": "📜-normas",
+          "Type": "text",
+          "Topic": "Léelas antes de participar.",
+          "Position": 2,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "📢-anuncios",
+          "Type": "announcement",
+          "Topic": "Novedades importantes.",
+          "Position": 3,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "❔-preguntas-frecuentes",
+          "Type": "text",
+          "Topic": "Las respuestas que más se piden.",
+          "Position": 4,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "🎭-roles",
+          "Type": "text",
+          "Topic": "Elige tus roles y avisos.",
+          "Position": 5,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Deny": [ "ViewChannel", "SendMessages", "CreatePublicThreads" ]
+            },
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "🛍️ PRODUCTOS",
+      "Position": 1,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "🆕-novedades",
+          "Type": "announcement",
+          "Topic": "Lanzamientos y actualizaciones.",
+          "Position": 0,
+          "Permissions": [
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "💸-ofertas",
+          "Type": "text",
+          "Topic": "Descuentos para la comunidad.",
+          "Position": 1,
+          "Permissions": [
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "⭐-opiniones",
+          "Type": "text",
+          "Topic": "Cuéntanos tu experiencia.",
+          "Slowmode": 300,
+          "Position": 2
+        }
+      ]
+    },
+    {
+      "Name": "💬 COMUNIDAD",
+      "Position": 2,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "💬-general",
+          "Type": "text",
+          "Topic": "Conversación general.",
+          "Position": 0
+        },
+        {
+          "Name": "🆘-ayuda-entre-usuarios",
+          "Type": "forum",
+          "Topic": "Pregunta a la comunidad.",
+          "ForumTags": [
+            {
+              "Name": "Pregunta",
+              "Emoji": "❓"
+            },
+            {
+              "Name": "Resuelta",
+              "Emoji": "✅"
+            }
+          ],
+          "Position": 1
+        },
+        {
+          "Name": "🎁-sorteos",
+          "Type": "text",
+          "Topic": "Pulsa el botón para participar.",
+          "Position": 2,
+          "Permissions": [
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "🎫 SOPORTE",
+      "Position": 3,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "📩-tickets",
+          "Type": "text",
+          "Topic": "Atención individual y privada.",
+          "Position": 0,
+          "Permissions": [
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "💡-sugerencias",
+          "Type": "forum",
+          "Topic": "Propón ideas y vota con 👍 o 👎.",
+          "ForumTags": [
+            {
+              "Name": "Idea",
+              "Emoji": "💡"
+            },
+            {
+              "Name": "Problema",
+              "Emoji": "🐛"
+            },
+            {
+              "Name": "Aprobada",
+              "Emoji": "✅",
+              "ModOnly": true
+            },
+            {
+              "Name": "Descartada",
+              "Emoji": "❌",
+              "ModOnly": true
+            }
+          ],
+          "Position": 1
+        }
+      ]
+    },
+    {
+      "Name": "🔊 VOZ",
+      "Position": 4,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "➕ Crear sala",
+          "Type": "voice",
+          "UserLimit": 1,
+          "Position": 0
+        },
+        {
+          "Name": "🎤 Presentaciones",
+          "Type": "stage",
+          "Position": 1
+        },
+        {
+          "Name": "💤 Ausente",
+          "Type": "voice",
+          "Position": 2
+        }
+      ]
+    },
+    {
+      "Name": "🛠️ EQUIPO",
+      "Position": 5,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🛡️ Moderación",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🎧 Soporte",
+          "Allow": [ "ViewChannel" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "👮-equipo",
+          "Type": "text",
+          "Topic": "Conversación del equipo y avisos del bot.",
+          "Position": 0
+        },
+        {
+          "Name": "📝-registro",
+          "Type": "text",
+          "Topic": "Todo lo que pasa en el servidor.",
+          "Position": 1
+        },
+        {
+          "Name": "⚙️-bots",
+          "Type": "text",
+          "Topic": "Instalador de bots externos.",
+          "Position": 2
+        }
+      ]
+    }
+  ]
+}

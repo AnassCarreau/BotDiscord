@@ -1,4 +1,4 @@
-﻿{
+{
   "Roles": [
     {
       "_comment": "═══════════════ EL MAKHZEN (STAFF) ═══════════════"
@@ -44,7 +44,6 @@
         "ViewAuditLog"
       ]
     },
-
     {
       "_comment": "═══════════════ ESPECIALES ═══════════════"
     },
@@ -98,7 +97,6 @@
       "Description": "OG Member - Estaba aquí antes de la fama",
       "Permissions": []
     },
-
     {
       "_comment": "═══════════════ JERARQUÍA DEL BARRIO (NIVELES) ═══════════════"
     },
@@ -172,7 +170,6 @@
       "Description": "Nadie sabe quién es.",
       "Permissions": []
     },
-
     {
       "_comment": "═══════════════ LA JAMAA (COMUNIDAD) ═══════════════"
     },
@@ -205,7 +202,6 @@
       "Description": "Acceso al Ciber Café",
       "Permissions": []
     },
-
     {
       "_comment": "═══════════════ ORIGEN (REGIONES) ═══════════════"
     },
@@ -299,7 +295,6 @@
       "Category": "Argelia",
       "Permissions": []
     },
-
     {
       "_comment": "═══════════════ IDENTIDAD ═══════════════"
     },
@@ -323,7 +318,6 @@
       "Description": "Mujer",
       "Permissions": []
     },
-
     {
       "_comment": "═══════════════ LA CAMPANITA (NOTIFICACIONES) ═══════════════"
     },
@@ -364,7 +358,7 @@
       "Mentionable": true,
       "Position": 37,
       "Category": "Notificaciones",
-      "Description": "Sorteos de GiveawayBot",
+      "Description": "Avisos de sorteos",
       "Permissions": []
     },
     {
@@ -394,7 +388,7 @@
       "Mentionable": true,
       "Position": 34,
       "Category": "Notificaciones",
-      "Description": "Juegos gratis (FreeStuff)",
+      "Description": "Avisos de juegos gratis",
       "Permissions": []
     },
     {
@@ -407,7 +401,6 @@
       "Description": "Casino y Juegos",
       "Permissions": []
     },
-
     {
       "_comment": "═══════════════ TIENDA (DIRHAMS) ═══════════════"
     },
@@ -416,7 +409,7 @@
       "Color": "#E74C3C",
       "Hoist": false,
       "Mentionable": false,
-      "Position": 30,
+      "Position": 85,
       "Category": "Tienda",
       "Permissions": []
     },
@@ -425,7 +418,7 @@
       "Color": "#3498DB",
       "Hoist": false,
       "Mentionable": false,
-      "Position": 29,
+      "Position": 84,
       "Category": "Tienda",
       "Permissions": []
     },
@@ -434,7 +427,7 @@
       "Color": "#2ECC71",
       "Hoist": false,
       "Mentionable": false,
-      "Position": 28,
+      "Position": 83,
       "Category": "Tienda",
       "Permissions": []
     },
@@ -443,20 +436,19 @@
       "Color": "#F1C40F",
       "Hoist": false,
       "Mentionable": false,
-      "Position": 27,
+      "Position": 82,
       "Category": "Tienda",
       "Permissions": []
     },
     {
       "Name": "🎨 Flow Negro",
-      "Color": "#000000",
+      "Color": "#010101",
       "Hoist": false,
       "Mentionable": false,
-      "Position": 26,
+      "Position": 81,
       "Category": "Tienda",
       "Permissions": []
     },
-
     {
       "_comment": "═══════════════ SISTEMA ═══════════════"
     },
@@ -467,7 +459,8 @@
       "Mentionable": false,
       "Position": 10,
       "Category": "Sistema",
-      "Permissions": [ "Administrator" ]
+      "Permissions": [],
+      "Description": "Rol de los bots externos. Sin Administrador: cada bot trae sus propios permisos."
     },
     {
       "Name": "🚫 Haram (Muted)",
