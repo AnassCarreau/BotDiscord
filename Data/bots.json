@@ -1,0 +1,270 @@
+{
+  "jockie-music": {
+    "Name": "Jockie Music",
+    "ClientId": 411916947773587456,
+    "UsernameContains": "jockie",
+    "Purpose": "Música en los canales de voz",
+    "Website": "https://top.gg/bot/411916947773587456",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "Connect",
+      "Speak"
+    ],
+    "NextSteps": [ "Entra en un canal de voz y usa su comando de reproducir." ]
+  },
+  "statbot": {
+    "Name": "Statbot",
+    "ClientId": 491769129318088714,
+    "UsernameContains": "statbot",
+    "Purpose": "Estadísticas y gráficas de actividad",
+    "Website": "https://top.gg/bot/491769129318088714",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "AttachFiles",
+      "Connect"
+    ],
+    "NextSteps": [ "Abre su panel web desde su ficha, inicia sesión y elige este servidor para ver las gráficas." ]
+  },
+  "disboard": {
+    "Name": "DISBOARD",
+    "ClientId": 302050872383242240,
+    "UsernameContains": "disboard",
+    "Purpose": "Da a conocer el servidor en disboard.org",
+    "Website": "https://disboard.org",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "CreateInstantInvite"
+    ],
+    "NextSteps": [ "Publica el servidor en disboard.org.", "Usa /bump cada dos horas para subir en la lista." ]
+  },
+  "wick": {
+    "Name": "Wick",
+    "ClientId": 536991182035746816,
+    "UsernameContains": "wick",
+    "Purpose": "Protección avanzada contra ataques internos (antinuke)",
+    "Website": "https://wickbot.com",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "ManageRoles",
+      "ManageChannels",
+      "ManageMessages",
+      "ManageWebhooks",
+      "KickMembers",
+      "BanMembers",
+      "ModerateMembers",
+      "ViewAuditLog"
+    ],
+    "NextSteps": [
+      "Configúralo desde wickbot.com.",
+      "Para que actúe sobre el equipo, sube su rol en Ajustes → Roles. Es decisión tuya: por defecto ningún bot externo queda por encima del staff."
+    ]
+  },
+  "carl-bot": {
+    "Name": "Carl-bot",
+    "ClientId": 235148962103951360,
+    "UsernameContains": "carl",
+    "Purpose": "Comandos propios, avisos de Twitch y starboard",
+    "Website": "https://carl.gg",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "ManageRoles",
+      "ManageMessages",
+      "ManageWebhooks"
+    ],
+    "NextSteps": [
+      "Entra en carl.gg y elige este servidor.",
+      "No actives allí bienvenidas, niveles ni autoroles: ya los hace este bot y saldrían duplicados."
+    ]
+  },
+  "sapphire": {
+    "Name": "Sapphire",
+    "ClientId": 678344927997853742,
+    "UsernameContains": "sapphire",
+    "Purpose": "Avisos de redes sociales y comandos propios con panel web",
+    "Website": "https://sapph.xyz",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "ManageRoles",
+      "ManageMessages",
+      "ManageWebhooks"
+    ],
+    "NextSteps": [
+      "Entra en sapph.xyz y elige este servidor.",
+      "No actives allí los módulos que ya hace este bot: saldrían duplicados."
+    ]
+  },
+  "dank-memer": {
+    "Name": "Dank Memer",
+    "ClientId": 270904126974590976,
+    "UsernameContains": "dankmemer",
+    "Purpose": "Memes y juegos con economía propia",
+    "Website": "https://dankmemer.lol",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "AttachFiles"
+    ],
+    "NextSteps": [ "Limita sus comandos a un canal en Ajustes → Integraciones." ]
+  },
+  "mudae": {
+    "Name": "Mudae",
+    "ClientId": 432610292342587392,
+    "UsernameContains": "mudae",
+    "Purpose": "Colección de personajes de anime y videojuegos",
+    "Website": "https://mudae.net",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "AttachFiles",
+      "ManageMessages"
+    ],
+    "NextSteps": [ "Limita sus comandos a un canal en Ajustes → Integraciones." ]
+  },
+  "arcane": {
+    "Name": "Arcane",
+    "ClientId": 437808476106784770,
+    "UsernameContains": "arcane",
+    "Purpose": "Alternativa al módulo de niveles integrado",
+    "Website": "https://top.gg/bot/437808476106784770",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "ManageRoles",
+      "AttachFiles"
+    ],
+    "NextSteps": [ "Si lo usas, quita \"Levels\" de la plantilla para no duplicar los niveles." ]
+  },
+  "unbelievaboat": {
+    "Name": "UnbelievaBoat",
+    "ClientId": 292953664492929025,
+    "UsernameContains": "unbelievaboat",
+    "Purpose": "Alternativa al módulo de economía integrado",
+    "Website": "https://unbelievaboat.com",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "ManageRoles"
+    ],
+    "NextSteps": [ "Si lo usas, quita \"Economy\" de la plantilla para no duplicar la economía." ]
+  },
+  "ticket-tool": {
+    "Name": "Ticket Tool",
+    "ClientId": 557628352828014614,
+    "UsernameContains": "tickettool",
+    "Purpose": "Alternativa al módulo de tickets integrado",
+    "Website": "https://tickettool.xyz",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "ManageChannels",
+      "ManageRoles",
+      "ManageMessages",
+      "AttachFiles"
+    ],
+    "NextSteps": [ "Si lo usas, quita \"Tickets\" de la plantilla para no duplicar los paneles." ]
+  },
+  "giveawaybot": {
+    "Name": "GiveawayBot",
+    "ClientId": 294882584201003009,
+    "UsernameContains": "giveaway",
+    "Purpose": "Alternativa al módulo de sorteos integrado",
+    "Website": "https://top.gg/bot/294882584201003009",
+    "Permissions": [ "ViewChannel", "SendMessages", "EmbedLinks", "ReadMessageHistory", "UseExternalEmojis", "AddReactions" ],
+    "NextSteps": [ "Si lo usas, quita \"Giveaways\" de la plantilla." ]
+  },
+  "tempvoice": {
+    "Name": "TempVoice",
+    "ClientId": 762217899355013120,
+    "UsernameContains": "tempvoice",
+    "Purpose": "Alternativa al módulo de salas de voz integrado",
+    "Website": "https://tempvoice.xyz",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "ManageChannels",
+      "MoveMembers",
+      "Connect"
+    ],
+    "NextSteps": [ "Si lo usas, quita \"TempVoice\" de la plantilla." ]
+  },
+  "birthday-bot": {
+    "Name": "Birthday Bot",
+    "ClientId": 656621136808902656,
+    "UsernameContains": "birthday",
+    "Purpose": "Alternativa al módulo de cumpleaños integrado",
+    "Website": "https://top.gg/bot/656621136808902656",
+    "Permissions": [
+      "ViewChannel",
+      "SendMessages",
+      "EmbedLinks",
+      "ReadMessageHistory",
+      "UseExternalEmojis",
+      "AddReactions",
+      "ManageRoles"
+    ],
+    "NextSteps": [ "Si lo usas, quita \"Birthdays\" de la plantilla." ]
+  },
+  "freestuff": {
+    "Name": "FreeStuff",
+    "ClientId": 672822334641537041,
+    "UsernameContains": "freestuff",
+    "Purpose": "Juegos gratis también de Steam y GOG",
+    "Website": "https://top.gg/bot/672822334641537041",
+    "Permissions": [ "ViewChannel", "SendMessages", "EmbedLinks", "ReadMessageHistory", "UseExternalEmojis", "AddReactions" ],
+    "NextSteps": [ "Usa /settings para elegir el canal de avisos." ]
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "Name": "Gaming",
+  "Description": "Clanes y grupos de juego: búsqueda de equipo, torneos y salas de voz",
+  "Emoji": "🎮",
+  "Color": "#5865F2",
+  "TimeZone": "Europe/Madrid",
+  "Server": {
+    "Community": true,
+    "Locale": "es-ES",
+    "VerificationLevel": "Medium",
+    "RulesChannel": "📜-normas",
+    "UpdatesChannel": "👮-equipo",
+    "AfkChannel": "💤 Ausente",
+    "AfkTimeoutSeconds": 900,
+    "OwnerRole": "👑 Dueño",
+    "BotRole": "🤖 Bots",
+    "EveryonePermissions": [
+      "ViewChannel",
+      "SendMessages",
+      "SendMessagesInThreads",
+      "CreatePublicThreads",
+      "EmbedLinks",
+      "AttachFiles",
+      "AddReactions",
+      "UseExternalEmojis",
+      "UseExternalStickers",
+      "ReadMessageHistory",
+      "SendVoiceMessages",
+      "SendPolls",
+      "UseApplicationCommands",
+      "ChangeNickname",
+      "Connect",
+      "Speak",
+      "Stream",
+      "UseVAD",
+      "UseSoundboard",
+      "RequestToSpeak",
+      "StartEmbeddedActivities"
+    ],
+    "WelcomeScreen": {
+      "Description": "Encuentra equipo, compite y pásalo bien.",
+      "Channels": [
+        {
+          "Channel": "✅-verificación",
+          "Description": "Empieza por aquí",
+          "Emoji": "✅"
+        },
+        {
+          "Channel": "📜-normas",
+          "Description": "Normas del servidor",
+          "Emoji": "📜"
+        },
+        {
+          "Channel": "📢-anuncios",
+          "Description": "Novedades y torneos",
+          "Emoji": "📢"
+        }
+      ]
+    }
+  },
+  "Features": {
+    "Welcome": {
+      "Channel": "👋-bienvenida",
+      "Title": "👋 ¡Bienvenido, {nombre}!",
+      "Message": "Nos alegra tenerte en **{servidor}**, {usuario}.\nVerifícate en ✅-verificación para ver el resto de canales.",
+      "Goodbye": "👋 **{nombre}** se ha marchado."
+    },
+    "Rules": {
+      "Channel": "📜-normas",
+      "Title": "📜 Normas",
+      "Message": "**1.** Trata a los demás con respeto. Nada de acoso, odio ni discriminación.\n**2.** Sin spam, estafas ni invitaciones a otros servidores.\n**3.** Nada de contenido sexual, violento ni ilegal.\n**4.** No publiques datos personales de nadie.\n**5.** Usa cada canal para su tema.\n**6.** Nada de trampas, cuentas en venta ni destripes sin avisar.\n\nTres avisos silencian una hora; cinco, un día; siete expulsan. Si algo va mal, abre un ticket."
+    },
+    "Verification": {
+      "Channel": "✅-verificación",
+      "Title": "✅ Verificación",
+      "Message": "Pulsa el botón y resuelve la suma para acceder al servidor.",
+      "Role": "✅ Miembro",
+      "Button": "Verificarme",
+      "MinAccountAgeDays": 3,
+      "Captcha": true
+    },
+    "SelfRoles": {
+      "Channel": "🎭-roles",
+      "Title": "🎭 Tus roles",
+      "Message": "Elige tus juegos, tu plataforma y los avisos que quieres recibir.",
+      "Groups": [
+        {
+          "Id": "juegos",
+          "Title": "🎮 ¿A qué juegas?",
+          "Roles": [ "🔫 Valorant", "🧱 Minecraft", "🏝️ Fortnite", "⚽ EA FC", "🚗 GTA", "🐉 League of Legends", "💣 Counter-Strike" ]
+        },
+        {
+          "Id": "plataforma",
+          "Title": "🖥️ ¿Dónde juegas?",
+          "Roles": [ "🖥️ PC", "🎮 PlayStation", "🟢 Xbox", "🔴 Nintendo", "📱 Móvil" ]
+        },
+        {
+          "Id": "avisos",
+          "Title": "🔔 Avisos",
+          "Roles": [ "🔔 Anuncios", "🏆 Torneos", "🎁 Sorteos", "🆓 Juegos gratis" ]
+        }
+      ]
+    },
+    "Levels": {
+      "AnnounceChannel": "🤖-comandos",
+      "StackRoles": false,
+      "Rewards": [
+        {
+          "Level": 5,
+          "Role": "🌱 Aprendiz (Nv. 5)"
+        },
+        {
+          "Level": 10,
+          "Role": "🎯 Jugador (Nv. 10)"
+        },
+        {
+          "Level": 20,
+          "Role": "⚔️ Veterano (Nv. 20)"
+        },
+        {
+          "Level": 30,
+          "Role": "🔥 Élite (Nv. 30)"
+        },
+        {
+          "Level": 50,
+          "Role": "💠 Leyenda (Nv. 50)"
+        }
+      ]
+    },
+    "Economy": {
+      "Currency": "créditos",
+      "Symbol": "🪙",
+      "WorkPhrases": [
+        "Has ganado una partida clasificatoria.",
+        "Has vendido una skin rara.",
+        "Has hecho de entrenador durante una hora.",
+        "Has arreglado el servidor de Minecraft."
+      ],
+      "Shop": [
+        {
+          "Role": "🎨 Rojo",
+          "Price": 5000,
+          "Group": "color"
+        },
+        {
+          "Role": "🎨 Azul",
+          "Price": 5000,
+          "Group": "color"
+        },
+        {
+          "Role": "🎨 Verde",
+          "Price": 5000,
+          "Group": "color"
+        },
+        {
+          "Role": "🎨 Morado",
+          "Price": 5000,
+          "Group": "color"
+        },
+        {
+          "Role": "🎨 Dorado",
+          "Price": 15000,
+          "Group": "color"
+        }
+      ]
+    },
+    "Tickets": {
+      "Channel": "📩-tickets",
+      "Title": "📩 ¿Necesitas ayuda?",
+      "Message": "Abre un ticket para hablar en privado con el equipo.",
+      "Category": "🎫 SOPORTE",
+      "StaffRoles": [ "🛡️ Moderación" ],
+      "Types": [
+        {
+          "Id": "ayuda",
+          "Label": "Ayuda",
+          "Emoji": "❓"
+        },
+        {
+          "Id": "denuncia",
+          "Label": "Denunciar",
+          "Emoji": "🚨"
+        },
+        {
+          "Id": "equipo",
+          "Label": "Registrar un equipo",
+          "Emoji": "🏆"
+        }
+      ]
+    },
+    "TempVoice": {
+      "HubChannel": "➕ Crear sala"
+    },
+    "Giveaways": {
+      "Channel": "🎁-sorteos",
+      "PingRole": "🎁 Sorteos"
+    },
+    "Birthdays": {
+      "Channel": "🎂-cumpleaños",
+      "Role": "🎂 Cumpleaños"
+    },
+    "Suggestions": {
+      "ForumChannel": "💡-sugerencias"
+    },
+    "MemberCounter": {
+      "Channel": "👥 Miembros"
+    },
+    "FreeGames": {
+      "Channel": "🆓-juegos-gratis",
+      "PingRole": "🆓 Juegos gratis"
+    },
+    "Logs": {
+      "Channel": "📝-registro"
+    },
+    "Moderation": {
+      "WarnActions": [
+        {
+          "Count": 3,
+          "Action": "timeout",
+          "Minutes": 60
+        },
+        {
+          "Count": 5,
+          "Action": "timeout",
+          "Minutes": 1440
+        },
+        {
+          "Count": 7,
+          "Action": "kick"
+        }
+      ]
+    },
+    "AutoMod": {
+      "MentionLimit": 6,
+      "ExemptRoles": [ "👑 Dueño", "🛠️ Administración", "🛡️ Moderación" ]
+    },
+    "AntiRaid": {
+      "Joins": 10,
+      "Seconds": 10,
+      "PauseInvitesMinutes": 60
+    }
+  },
+  "BotsChannel": "⚙️-bots",
+  "Bots": [
+    {
+      "Id": "jockie-music",
+      "Channels": [ "🎵 Música", "🤖-comandos" ]
+    },
+    {
+      "Id": "dank-memer",
+      "Channels": [ "🤖-comandos" ]
+    },
+    {
+      "Id": "mudae",
+      "Channels": [ "🤖-comandos" ]
+    },
+    {
+      "Id": "statbot",
+      "Channels": [ "⚙️-bots" ]
+    },
+    {
+      "Id": "disboard",
+      "Channels": [ "🤖-comandos" ]
+    },
+    {
+      "Id": "carl-bot",
+      "Channels": [ "⚙️-bots" ]
+    }
+  ]
+}

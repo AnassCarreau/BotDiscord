@@ -1,0 +1,414 @@
+{
+  "Categories": [
+    {
+      "Name": "📌 INFORMACIÓN",
+      "Position": 0,
+      "Permissions": [
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "👋-bienvenida",
+          "Type": "text",
+          "Topic": "Entradas y salidas.",
+          "Position": 0,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "✅-verificación",
+          "Type": "text",
+          "Topic": "Verifícate para acceder al servidor.",
+          "Position": 1,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            },
+            {
+              "Target": "✅ Miembro",
+              "Deny": [ "ViewChannel" ]
+            }
+          ]
+        },
+        {
+          "Name": "📜-normas",
+          "Type": "text",
+          "Topic": "Léelas antes de participar.",
+          "Position": 2,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "📢-anuncios",
+          "Type": "announcement",
+          "Topic": "Novedades importantes.",
+          "Position": 3,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "🎭-roles",
+          "Type": "text",
+          "Topic": "Elige tus roles y avisos.",
+          "Position": 4,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Deny": [ "ViewChannel", "SendMessages" ]
+            },
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ]
+            }
+          ]
+        },
+        {
+          "Name": "🎁-sorteos",
+          "Type": "text",
+          "Topic": "Pulsa el botón para participar.",
+          "Position": 5,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Deny": [ "ViewChannel", "SendMessages" ]
+            },
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ]
+            }
+          ]
+        },
+        {
+          "Name": "👥 Miembros",
+          "Type": "voice",
+          "Position": 6,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "Connect" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "💬 CHARLA",
+      "Position": 1,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "💬-general",
+          "Type": "text",
+          "Topic": "El punto de encuentro.",
+          "Position": 0
+        },
+        {
+          "Name": "🙋-presentaciones",
+          "Type": "text",
+          "Topic": "Cuéntanos quién eres.",
+          "Slowmode": 60,
+          "Position": 1
+        },
+        {
+          "Name": "📸-fotos",
+          "Type": "text",
+          "Topic": "Comparte tus fotos.",
+          "Position": 2
+        },
+        {
+          "Name": "😂-memes",
+          "Type": "text",
+          "Topic": "Solo memes.",
+          "Position": 3
+        },
+        {
+          "Name": "🕵️-confesiones",
+          "Type": "text",
+          "Topic": "Anónimas de verdad.",
+          "Position": 4,
+          "Permissions": [
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "🎂-cumpleaños",
+          "Type": "text",
+          "Topic": "Guarda el tuyo con /cumple guardar.",
+          "Position": 5
+        },
+        {
+          "Name": "🤖-comandos",
+          "Type": "text",
+          "Topic": "Niveles, economía y minijuegos.",
+          "Position": 6
+        }
+      ]
+    },
+    {
+      "Name": "🎨 INTERESES",
+      "Position": 2,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "🎵-música",
+          "Type": "text",
+          "Position": 0
+        },
+        {
+          "Name": "🎬-cine-y-series",
+          "Type": "text",
+          "Position": 1
+        },
+        {
+          "Name": "📚-lectura",
+          "Type": "text",
+          "Position": 2
+        },
+        {
+          "Name": "💻-tecnología",
+          "Type": "text",
+          "Position": 3
+        },
+        {
+          "Name": "⚽-deportes",
+          "Type": "text",
+          "Position": 4
+        },
+        {
+          "Name": "🍳-cocina",
+          "Type": "text",
+          "Position": 5
+        }
+      ]
+    },
+    {
+      "Name": "🎉 EVENTOS",
+      "Position": 3,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "📅-agenda",
+          "Type": "announcement",
+          "Topic": "Próximos eventos.",
+          "Position": 0,
+          "Permissions": [
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "🎤 Escenario",
+          "Type": "stage",
+          "Position": 1
+        }
+      ]
+    },
+    {
+      "Name": "🔊 VOZ",
+      "Position": 4,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "➕ Crear sala",
+          "Type": "voice",
+          "UserLimit": 1,
+          "Position": 0
+        },
+        {
+          "Name": "☕ Cafetería",
+          "Type": "voice",
+          "Position": 1
+        },
+        {
+          "Name": "🎵 Sala de música",
+          "Type": "voice",
+          "Position": 2
+        },
+        {
+          "Name": "🎬 Cine",
+          "Type": "voice",
+          "VideoQualityMode": 2,
+          "Position": 3
+        },
+        {
+          "Name": "💤 Ausente",
+          "Type": "voice",
+          "Position": 4
+        }
+      ]
+    },
+    {
+      "Name": "🎫 SOPORTE",
+      "Position": 5,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "✅ Miembro",
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🔇 Silenciado",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "📩-tickets",
+          "Type": "text",
+          "Topic": "Habla en privado con el equipo.",
+          "Position": 0,
+          "Permissions": [
+            {
+              "Target": "✅ Miembro",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
+            }
+          ]
+        },
+        {
+          "Name": "💡-sugerencias",
+          "Type": "forum",
+          "Topic": "Propón ideas y vota con 👍 o 👎.",
+          "ForumTags": [
+            {
+              "Name": "Idea",
+              "Emoji": "💡"
+            },
+            {
+              "Name": "Problema",
+              "Emoji": "🐛"
+            },
+            {
+              "Name": "Aprobada",
+              "Emoji": "✅",
+              "ModOnly": true
+            },
+            {
+              "Name": "Descartada",
+              "Emoji": "❌",
+              "ModOnly": true
+            }
+          ],
+          "Position": 1
+        }
+      ]
+    },
+    {
+      "Name": "🛠️ EQUIPO",
+      "Position": 6,
+      "Permissions": [
+        {
+          "Target": "everyone",
+          "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🛡️ Moderación",
+          "Allow": [ "ViewChannel" ]
+        }
+      ],
+      "Channels": [
+        {
+          "Name": "👮-equipo",
+          "Type": "text",
+          "Topic": "Conversación del equipo y avisos del bot.",
+          "Position": 0
+        },
+        {
+          "Name": "📝-registro",
+          "Type": "text",
+          "Topic": "Todo lo que pasa en el servidor.",
+          "Position": 1
+        },
+        {
+          "Name": "⚙️-bots",
+          "Type": "text",
+          "Topic": "Instalador de bots externos.",
+          "Position": 2
+        }
+      ]
+    }
+  ]
+}

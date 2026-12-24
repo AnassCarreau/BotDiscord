@@ -1,0 +1,11 @@
+{
+  "Token": "TU_TOKEN_AQUI",
+  "GuildId": 0,
+  "Template": "barrio",
+  "Settings": {
+    "AutoSetupNewGuilds": true,
+    "RemoveDefaultChannels": true,
+    "EnableIntentsAutomatically": true,
+    "DatabasePath": "bot-data/bot.db"
+  }
+}

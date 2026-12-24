@@ -1,8 +1,14 @@
-﻿{
+{
   "Categories": [
     {
       "Name": "📌 BIENVENIDO AL BARRIO",
       "Position": 0,
+      "Permissions": [
+        {
+          "Target": "🚫 Haram (Muted)",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
       "Channels": [
         {
           "Name": "👋-aduana",
@@ -30,7 +36,6 @@
             },
             {
               "Target": "✅ Halal",
-              "Allow": [],
               "Deny": [ "ViewChannel" ]
             }
           ]
@@ -86,17 +91,51 @@
               "Deny": [ "SendMessages", "AddReactions" ]
             }
           ]
+        },
+        {
+          "Name": "🎭-roles",
+          "Type": "text",
+          "Topic": "Elige tu zona, tus avisos y tus juegos.",
+          "Position": 6,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Deny": [ "ViewChannel", "SendMessages" ]
+            },
+            {
+              "Target": "✅ Halal",
+              "Allow": [ "ViewChannel" ]
+            }
+          ]
+        },
+        {
+          "Name": "👥 Miembros",
+          "Type": "voice",
+          "Position": 7,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "Connect" ]
+            }
+          ]
         }
       ]
     },
     {
       "Name": "🕌 LA MEZQUITA",
       "Position": 1,
+      "Permissions": [
+        {
+          "Target": "🚫 Haram (Muted)",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
       "Channels": [
         {
           "Name": "🕌-athan",
           "Type": "text",
-          "Topic": "Horarios de rezo automáticos (MuslimBot).",
+          "Topic": "Horarios de rezo automáticos.",
           "Position": 0,
           "Permissions": [
             {
@@ -127,13 +166,15 @@
       "Permissions": [
         {
           "Target": "everyone",
-          "Allow": [],
           "Deny": [ "ViewChannel" ]
         },
         {
           "Target": "✅ Halal",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🚫 Haram (Muted)",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
         }
       ],
       "Channels": [
@@ -166,7 +207,14 @@
           "Name": "🕵️-confesiones",
           "Type": "text",
           "Topic": "Secretos anónimos. Nadie sabrá que fuiste tú.",
-          "Position": 4
+          "Position": 4,
+          "Permissions": [
+            {
+              "Target": "✅ Halal",
+              "Allow": [ "ViewChannel" ],
+              "Deny": [ "SendMessages" ]
+            }
+          ]
         },
         {
           "Name": "📸-postureo",
@@ -188,8 +236,11 @@
       "Permissions": [
         {
           "Target": "everyone",
-          "Allow": [],
           "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🚫 Haram (Muted)",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
         }
       ],
       "Channels": [
@@ -201,18 +252,15 @@
           "Permissions": [
             {
               "Target": "🚹 Rajel",
-              "Allow": [ "ViewChannel", "Connect", "Speak" ],
-              "Deny": []
+              "Allow": [ "ViewChannel", "Connect" ]
             },
             {
               "Target": "🚺 Sultana",
-              "Allow": [],
               "Deny": [ "ViewChannel" ]
             },
             {
               "Target": "🛡️ Seguridad",
-              "Allow": [ "ViewChannel", "Connect", "Speak" ],
-              "Deny": []
+              "Allow": [ "ViewChannel", "Connect" ]
             }
           ]
         },
@@ -224,18 +272,15 @@
           "Permissions": [
             {
               "Target": "🚺 Sultana",
-              "Allow": [ "ViewChannel", "Connect", "Speak" ],
-              "Deny": []
+              "Allow": [ "ViewChannel", "Connect" ]
             },
             {
               "Target": "🚹 Rajel",
-              "Allow": [],
               "Deny": [ "ViewChannel" ]
             },
             {
               "Target": "🛡️ Seguridad",
-              "Allow": [ "ViewChannel", "Connect", "Speak" ],
-              "Deny": []
+              "Allow": [ "ViewChannel", "Connect" ]
             }
           ]
         }
@@ -247,8 +292,11 @@
       "Permissions": [
         {
           "Target": "everyone",
-          "Allow": [],
           "Deny": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🚫 Haram (Muted)",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
         }
       ],
       "Channels": [
@@ -260,28 +308,23 @@
           "Permissions": [
             {
               "Target": "📍 Tanger - Tetouan",
-              "Allow": [ "ViewChannel" ],
-              "Deny": []
+              "Allow": [ "ViewChannel" ]
             },
             {
               "Target": "📍 Casablanca - Settat",
-              "Allow": [ "ViewChannel" ],
-              "Deny": []
+              "Allow": [ "ViewChannel" ]
             },
             {
               "Target": "📍 Rabat - Salé",
-              "Allow": [ "ViewChannel" ],
-              "Deny": []
+              "Allow": [ "ViewChannel" ]
             },
             {
               "Target": "📍 Nador - Oujda",
-              "Allow": [ "ViewChannel" ],
-              "Deny": []
+              "Allow": [ "ViewChannel" ]
             },
             {
               "Target": "📍 Marruecos - Otro",
-              "Allow": [ "ViewChannel" ],
-              "Deny": []
+              "Allow": [ "ViewChannel" ]
             }
           ]
         },
@@ -293,23 +336,19 @@
           "Permissions": [
             {
               "Target": "📍 Madrid",
-              "Allow": [ "ViewChannel" ],
-              "Deny": []
+              "Allow": [ "ViewChannel" ]
             },
             {
               "Target": "📍 Cataluña",
-              "Allow": [ "ViewChannel" ],
-              "Deny": []
+              "Allow": [ "ViewChannel" ]
             },
             {
               "Target": "📍 Andalucía",
-              "Allow": [ "ViewChannel" ],
-              "Deny": []
+              "Allow": [ "ViewChannel" ]
             },
             {
               "Target": "📍 España - Otro",
-              "Allow": [ "ViewChannel" ],
-              "Deny": []
+              "Allow": [ "ViewChannel" ]
             }
           ]
         },
@@ -321,8 +360,7 @@
           "Permissions": [
             {
               "Target": "🇩🇿 Argelia",
-              "Allow": [ "ViewChannel" ],
-              "Deny": []
+              "Allow": [ "ViewChannel" ]
             }
           ]
         }
@@ -334,18 +372,15 @@
       "Permissions": [
         {
           "Target": "everyone",
-          "Allow": [],
-          "Deny": [ "ViewChannel" ]
-        },
-        {
-          "Target": "✅ Halal",
-          "Allow": [],
           "Deny": [ "ViewChannel" ]
         },
         {
           "Target": "🎮 Vicioso",
-          "Allow": [ "ViewChannel", "SendMessages", "Connect", "Speak" ],
-          "Deny": []
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🚫 Haram (Muted)",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
         }
       ],
       "Channels": [
@@ -358,12 +393,17 @@
         {
           "Name": "💸-juegos-gratis",
           "Type": "text",
-          "Topic": "Avisos automáticos de FreeStuff (Epic, Steam).",
+          "Topic": "Avisos automáticos de juegos gratis.",
           "Position": 1,
           "Permissions": [
             {
-              "Target": "everyone",
+              "Target": "✅ Halal",
               "Allow": [ "ViewChannel", "ReadMessageHistory" ],
+              "Deny": [ "SendMessages" ]
+            },
+            {
+              "Target": "🎮 Vicioso",
+              "Allow": [ "ViewChannel" ],
               "Deny": [ "SendMessages" ]
             }
           ]
@@ -418,38 +458,40 @@
       "Permissions": [
         {
           "Target": "everyone",
-          "Allow": [],
           "Deny": [ "ViewChannel" ]
         },
         {
           "Target": "✅ Halal",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🚫 Haram (Muted)",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
         }
       ],
       "Channels": [
         {
           "Name": "💸-buscavidas",
           "Type": "text",
-          "Topic": "Trabaja (/work) o roba (/crime) para ganar Dirhams.",
+          "Topic": "Trabaja (/trabajar) o arriésgate (/crimen) para ganar Dirhams.",
           "Position": 0
         },
         {
           "Name": "🛒-tienda-negra",
           "Type": "text",
-          "Topic": "Compra colores y roles con tus Dirhams.",
+          "Topic": "Compra colores y roles con tus Dirhams: /tienda.",
           "Position": 1
         },
         {
           "Name": "🎰-casino-haram",
           "Type": "text",
-          "Topic": "Blackjack, Ruleta y GamesROB. Todo o nada.",
+          "Topic": "/ruleta y /tragaperras. Todo o nada.",
           "Position": 2
         },
         {
           "Name": "🤖-minijuegos-bots",
           "Type": "text",
-          "Topic": "Dank Memer, Akinator y otros pasatiempos.",
+          "Topic": "Aquí van los comandos de los bots de juegos.",
           "Position": 3
         }
       ]
@@ -460,13 +502,15 @@
       "Permissions": [
         {
           "Target": "everyone",
-          "Allow": [],
           "Deny": [ "ViewChannel" ]
         },
         {
           "Target": "✅ Halal",
-          "Allow": [ "ViewChannel", "Connect", "Speak" ],
-          "Deny": []
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🚫 Haram (Muted)",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
         }
       ],
       "Channels": [
@@ -512,12 +556,28 @@
     {
       "Name": "🎫 OFICINA DE QUEJAS",
       "Position": 8,
+      "Permissions": [
+        {
+          "Target": "🚫 Haram (Muted)",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
+        }
+      ],
       "Channels": [
         {
           "Name": "📩-reclamaciones",
           "Type": "text",
           "Topic": "Abre ticket para hablar con el Makhzen (Staff).",
-          "Position": 0
+          "Position": 0,
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Deny": [ "ViewChannel", "SendMessages" ]
+            },
+            {
+              "Target": "✅ Halal",
+              "Allow": [ "ViewChannel" ]
+            }
+          ]
         },
         {
           "Name": "🗳️-majlis-del-pueblo",
@@ -526,29 +586,39 @@
           "Position": 1,
           "ForumTags": [
             {
-              "Name": "💡 Idea",
+              "Name": "Idea",
               "Emoji": "💡",
               "ModOnly": false
             },
             {
-              "Name": "🔧 Mejora",
+              "Name": "Mejora",
               "Emoji": "🔧",
               "ModOnly": false
             },
             {
-              "Name": "🚨 Queja",
+              "Name": "Queja",
               "Emoji": "🚨",
               "ModOnly": false
             },
             {
-              "Name": "✅ Aprobado",
+              "Name": "Aprobado",
               "Emoji": "✅",
               "ModOnly": true
             },
             {
-              "Name": "❌ Denegado",
+              "Name": "Denegado",
               "Emoji": "❌",
               "ModOnly": true
+            }
+          ],
+          "Permissions": [
+            {
+              "Target": "everyone",
+              "Deny": [ "ViewChannel" ]
+            },
+            {
+              "Target": "✅ Halal",
+              "Allow": [ "ViewChannel" ]
             }
           ]
         }
@@ -560,13 +630,15 @@
       "Permissions": [
         {
           "Target": "everyone",
-          "Allow": [],
           "Deny": [ "ViewChannel" ]
         },
         {
           "Target": "🛡️ Seguridad",
-          "Allow": [ "ViewChannel" ],
-          "Deny": []
+          "Allow": [ "ViewChannel" ]
+        },
+        {
+          "Target": "🚫 Haram (Muted)",
+          "Deny": [ "SendMessages", "SendMessagesInThreads", "CreatePublicThreads", "AddReactions", "Speak", "RequestToSpeak" ]
         }
       ],
       "Channels": [

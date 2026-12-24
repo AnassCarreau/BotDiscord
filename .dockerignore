@@ -1,0 +1,10 @@
+**/bin
+**/obj
+.git
+.github
+.vs
+.env
+Config/config.json
+bot-data
+exports
+tests

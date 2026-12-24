@@ -1,0 +1,173 @@
+{
+  "Name": "Negocio",
+  "Description": "Atención al cliente y comunidad de una marca, tienda o proyecto",
+  "Emoji": "💼",
+  "Color": "#1ABC9C",
+  "TimeZone": "Europe/Madrid",
+  "Server": {
+    "Community": true,
+    "Locale": "es-ES",
+    "VerificationLevel": "Medium",
+    "RulesChannel": "📜-normas",
+    "UpdatesChannel": "👮-equipo",
+    "AfkChannel": "💤 Ausente",
+    "AfkTimeoutSeconds": 900,
+    "OwnerRole": "👑 Dueño",
+    "BotRole": "🤖 Bots",
+    "EveryonePermissions": [
+      "ViewChannel",
+      "SendMessages",
+      "SendMessagesInThreads",
+      "CreatePublicThreads",
+      "EmbedLinks",
+      "AttachFiles",
+      "AddReactions",
+      "UseExternalEmojis",
+      "UseExternalStickers",
+      "ReadMessageHistory",
+      "SendVoiceMessages",
+      "SendPolls",
+      "UseApplicationCommands",
+      "ChangeNickname",
+      "Connect",
+      "Speak",
+      "Stream",
+      "UseVAD",
+      "UseSoundboard",
+      "RequestToSpeak",
+      "StartEmbeddedActivities"
+    ],
+    "WelcomeScreen": {
+      "Description": "Novedades, ayuda y atención directa.",
+      "Channels": [
+        {
+          "Channel": "✅-verificación",
+          "Description": "Empieza por aquí",
+          "Emoji": "✅"
+        },
+        {
+          "Channel": "❔-preguntas-frecuentes",
+          "Description": "Respuestas rápidas",
+          "Emoji": "❔"
+        },
+        {
+          "Channel": "📢-anuncios",
+          "Description": "Novedades",
+          "Emoji": "📢"
+        }
+      ]
+    }
+  },
+  "Features": {
+    "Welcome": {
+      "Channel": "👋-bienvenida",
+      "Title": "👋 ¡Bienvenido, {nombre}!",
+      "Message": "Nos alegra tenerte en **{servidor}**, {usuario}.\nVerifícate en ✅-verificación para ver el resto de canales.",
+      "Goodbye": "👋 **{nombre}** se ha marchado."
+    },
+    "Rules": {
+      "Channel": "📜-normas",
+      "Title": "📜 Normas",
+      "Message": "**1.** Trata a los demás con respeto. Nada de acoso, odio ni discriminación.\n**2.** Sin spam, estafas ni invitaciones a otros servidores.\n**3.** Nada de contenido sexual, violento ni ilegal.\n**4.** No publiques datos personales de nadie.\n**5.** Usa cada canal para su tema.\n**6.** No compartas aquí datos de pago ni contraseñas. El equipo nunca te los pedirá.\n\nTres avisos silencian una hora; cinco, un día; siete expulsan. Si algo va mal, abre un ticket."
+    },
+    "Verification": {
+      "Channel": "✅-verificación",
+      "Title": "✅ Verificación",
+      "Message": "Pulsa el botón y resuelve la suma para acceder al servidor.",
+      "Role": "✅ Miembro",
+      "Button": "Verificarme",
+      "MinAccountAgeDays": 3,
+      "Captcha": true
+    },
+    "SelfRoles": {
+      "Channel": "🎭-roles",
+      "Title": "🔔 Elige tus avisos",
+      "Message": "Te avisaremos solo de lo que te interese.",
+      "Groups": [
+        {
+          "Id": "avisos",
+          "Title": "🔔 Avisos",
+          "Roles": [ "🔔 Novedades", "💸 Ofertas" ]
+        }
+      ]
+    },
+    "Tickets": {
+      "Channel": "📩-tickets",
+      "Title": "📩 ¿Necesitas ayuda?",
+      "Message": "Elige el motivo y te atenderemos en un canal privado. No compartas contraseñas ni datos de pago.",
+      "Category": "🎫 SOPORTE",
+      "StaffRoles": [ "🛡️ Moderación", "🎧 Soporte" ],
+      "Types": [
+        {
+          "Id": "ventas",
+          "Label": "Antes de comprar",
+          "Emoji": "🛍️"
+        },
+        {
+          "Id": "soporte",
+          "Label": "Soporte técnico",
+          "Emoji": "🔧"
+        },
+        {
+          "Id": "facturacion",
+          "Label": "Pedidos y facturas",
+          "Emoji": "🧾"
+        }
+      ]
+    },
+    "TempVoice": {
+      "HubChannel": "➕ Crear sala"
+    },
+    "Giveaways": {
+      "Channel": "🎁-sorteos"
+    },
+    "Suggestions": {
+      "ForumChannel": "💡-sugerencias"
+    },
+    "Logs": {
+      "Channel": "📝-registro"
+    },
+    "Moderation": {
+      "WarnActions": [
+        {
+          "Count": 3,
+          "Action": "timeout",
+          "Minutes": 60
+        },
+        {
+          "Count": 5,
+          "Action": "timeout",
+          "Minutes": 1440
+        },
+        {
+          "Count": 7,
+          "Action": "kick"
+        }
+      ]
+    },
+    "AutoMod": {
+      "MentionLimit": 6,
+      "ExemptRoles": [ "👑 Dueño", "🛠️ Administración", "🛡️ Moderación" ]
+    },
+    "AntiRaid": {
+      "Joins": 10,
+      "Seconds": 10,
+      "PauseInvitesMinutes": 60
+    }
+  },
+  "BotsChannel": "⚙️-bots",
+  "Bots": [
+    {
+      "Id": "statbot",
+      "Channels": [ "⚙️-bots" ]
+    },
+    {
+      "Id": "sapphire",
+      "Channels": [ "⚙️-bots" ]
+    },
+    {
+      "Id": "wick",
+      "Channels": [ "📝-registro" ]
+    }
+  ]
+}

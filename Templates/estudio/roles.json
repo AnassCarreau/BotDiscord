@@ -1,0 +1,266 @@
+{
+  "Roles": [
+    {
+      "Name": "👑 Dueño",
+      "Color": "#F1C40F",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 200,
+      "Category": "Staff",
+      "Description": "Quien manda aquí",
+      "Permissions": [ "Administrator" ]
+    },
+    {
+      "Name": "🛠️ Administración",
+      "Color": "#E74C3C",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 199,
+      "Category": "Staff",
+      "Description": "Gestiona el servidor",
+      "Permissions": [ "Administrator" ]
+    },
+    {
+      "Name": "🛡️ Moderación",
+      "Color": "#3498DB",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 198,
+      "Category": "Staff",
+      "Description": "Cuida de la convivencia",
+      "Permissions": [
+        "ManageMessages",
+        "ManageThreads",
+        "KickMembers",
+        "BanMembers",
+        "ModerateMembers",
+        "MuteMembers",
+        "MoveMembers",
+        "ManageNicknames",
+        "ManageEvents",
+        "ViewAuditLog"
+      ]
+    },
+    {
+      "Name": "🧑‍🏫 Tutor",
+      "Color": "#F39C12",
+      "Hoist": true,
+      "Mentionable": true,
+      "Position": 197,
+      "Category": "Especiales",
+      "Description": "Resuelve dudas",
+      "Permissions": []
+    },
+    {
+      "Name": "🎂 Cumpleaños",
+      "Color": "#FF69B4",
+      "Hoist": true,
+      "Mentionable": false,
+      "Position": 196,
+      "Category": "Especiales",
+      "Description": "Hoy es su día",
+      "Permissions": []
+    },
+    {
+      "Name": "🎓 Erudito (Nv. 40)",
+      "Color": "#9B59B6",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 195,
+      "Category": "Niveles",
+      "Permissions": []
+    },
+    {
+      "Name": "📖 Aplicado (Nv. 20)",
+      "Color": "#3498DB",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 194,
+      "Category": "Niveles",
+      "Permissions": []
+    },
+    {
+      "Name": "✏️ Constante (Nv. 10)",
+      "Color": "#1ABC9C",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 193,
+      "Category": "Niveles",
+      "Permissions": []
+    },
+    {
+      "Name": "🌱 Principiante (Nv. 5)",
+      "Color": "#95A5A6",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 192,
+      "Category": "Niveles",
+      "Permissions": []
+    },
+    {
+      "Name": "✅ Miembro",
+      "Color": "#2ECC71",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 191,
+      "Category": "Miembros",
+      "Description": "Miembro verificado",
+      "Permissions": []
+    },
+    {
+      "Name": "🏫 ESO",
+      "Color": "#2ECC71",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 190,
+      "Category": "Etapas",
+      "Permissions": []
+    },
+    {
+      "Name": "📘 Bachillerato",
+      "Color": "#3498DB",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 189,
+      "Category": "Etapas",
+      "Permissions": []
+    },
+    {
+      "Name": "🛠️ FP",
+      "Color": "#E67E22",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 188,
+      "Category": "Etapas",
+      "Permissions": []
+    },
+    {
+      "Name": "🎓 Universidad",
+      "Color": "#9B59B6",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 187,
+      "Category": "Etapas",
+      "Permissions": []
+    },
+    {
+      "Name": "📑 Oposiciones",
+      "Color": "#E74C3C",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 186,
+      "Category": "Etapas",
+      "Permissions": []
+    },
+    {
+      "Name": "📐 Matemáticas",
+      "Color": "#3498DB",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 185,
+      "Category": "Materias",
+      "Permissions": []
+    },
+    {
+      "Name": "🧪 Ciencias",
+      "Color": "#2ECC71",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 184,
+      "Category": "Materias",
+      "Permissions": []
+    },
+    {
+      "Name": "💻 Informática",
+      "Color": "#607D8B",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 183,
+      "Category": "Materias",
+      "Permissions": []
+    },
+    {
+      "Name": "📜 Historia",
+      "Color": "#8E6E53",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 182,
+      "Category": "Materias",
+      "Permissions": []
+    },
+    {
+      "Name": "🗣️ Idiomas",
+      "Color": "#F1C40F",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 181,
+      "Category": "Materias",
+      "Permissions": []
+    },
+    {
+      "Name": "✍️ Lengua",
+      "Color": "#E91E63",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 180,
+      "Category": "Materias",
+      "Permissions": []
+    },
+    {
+      "Name": "⚖️ Derecho",
+      "Color": "#95A5A6",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 179,
+      "Category": "Materias",
+      "Permissions": []
+    },
+    {
+      "Name": "📈 Economía",
+      "Color": "#1ABC9C",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 178,
+      "Category": "Materias",
+      "Permissions": []
+    },
+    {
+      "Name": "🔔 Anuncios",
+      "Color": "#9B59B6",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 177,
+      "Category": "Avisos",
+      "Permissions": []
+    },
+    {
+      "Name": "⏰ Sesiones de estudio",
+      "Color": "#FF7F50",
+      "Hoist": false,
+      "Mentionable": true,
+      "Position": 176,
+      "Category": "Avisos",
+      "Permissions": []
+    },
+    {
+      "Name": "🤖 Bots",
+      "Color": "#7289DA",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 175,
+      "Category": "Sistema",
+      "Description": "Rol de los bots externos",
+      "Permissions": []
+    },
+    {
+      "Name": "🔇 Silenciado",
+      "Color": "#2C2F33",
+      "Hoist": false,
+      "Mentionable": false,
+      "Position": 174,
+      "Category": "Sistema",
+      "Description": "No puede escribir ni hablar",
+      "Permissions": []
+    }
+  ]
+}
