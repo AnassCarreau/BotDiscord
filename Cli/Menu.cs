@@ -92,8 +92,8 @@ public class Menu(DiscordRestClient rest, ServerBuilder builder, TemplateStore t
     {
         if (!Confirm("Esto eliminará todos los roles que el bot pueda borrar.", "ELIMINAR ROLES")) return;
         var me = await guild.GetCurrentUserAsync();
-        var top = me.RoleIds.Select(guild.GetRole).Max(r => r.Position);
-        foreach (var role in guild.Roles.Where(r => !r.IsManaged && r.Id != guild.EveryoneRole.Id && r.Position < top))
+        var top = me.RoleIds.Select(guild.GetRole).OrderByDescending(r => r.Position).ThenBy(r => r.Id).First();
+        foreach (var role in guild.Roles.Where(r => !r.IsManaged && r.Id != guild.EveryoneRole.Id && RolePlanner.IsBelow((r.Position, r.Id), (top.Position, top.Id))))
             await DeleteAsync(role, role.Name);
     }
 

@@ -22,28 +22,27 @@ public class PrayerTimesFeature(GuildRegistry registry, Database db, DiscordSock
 
     public TimeSpan Interval => TimeSpan.FromMinutes(1);
 
-    public async Task TickAsync(CancellationToken ct)
+    public Task TickAsync(CancellationToken ct) => client.ForEachGuildAsync(guild => TickAsync(guild, ct), ct);
+
+    private async Task TickAsync(SocketGuild guild, CancellationToken ct)
     {
-        foreach (var guild in client.Guilds)
-        {
-            if (registry.Template(guild.Id) is not { Features.PrayerTimes: { } config } template) continue;
-            if (registry.TextChannel(guild, config.Channel) is not { } channel) continue;
+        if (registry.Template(guild.Id) is not { Features.PrayerTimes: { } config } template) return;
+        if (registry.TextChannel(guild, config.Channel) is not { } channel) return;
 
-            var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, template.Zone).DateTime);
-            var days = new List<(PrayerCity City, PrayerDay Day)>();
-            foreach (var city in config.Cities)
-                if (await GetDayAsync(city, config.Method, today, ct) is { } day) days.Add((city, day));
+        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, template.Zone).DateTime);
+        var days = new List<(PrayerCity City, PrayerDay Day)>();
+        foreach (var city in config.Cities)
+            if (await GetDayAsync(city, config.Method, today, ct) is { } day) days.Add((city, day));
 
-            if (days.Count == config.Cities.Count)
-                await Feed.PublishOnceAsync(db, guild.Id, "prayer-table", $"{today:yyyy-MM-dd}", () =>
-                    channel.SendMessageAsync(embed: Table(template, today, days)));
+        if (days.Count == config.Cities.Count)
+            await Feed.PublishOnceAsync(db, guild.Id, "prayer-table", $"{today:yyyy-MM-dd}", () =>
+                channel.SendMessageAsync(embed: Table(template, today, days)));
 
-            foreach (var (city, day) in days.Where(d => d.City.Notify))
-                foreach (var (key, label) in Prayers)
-                    if (IsDue(day, key, today, DateTimeOffset.UtcNow))
-                        await Feed.PublishOnceAsync(db, guild.Id, "prayer", $"{today:yyyy-MM-dd}:{city.City}:{key}", () =>
-                            channel.SendMessageAsync(embed: Embeds.Simple($"🕌 Hora de **{label}** en **{city.City}** ({day.Times[key]:HH\\:mm}).", Embeds.ColorOf(template))));
-        }
+        foreach (var (city, day) in days.Where(d => d.City.Notify))
+            foreach (var (key, label) in Prayers)
+                if (IsDue(day, key, today, DateTimeOffset.UtcNow))
+                    await Feed.PublishOnceAsync(db, guild.Id, "prayer", $"{today:yyyy-MM-dd}:{city.City}:{key}", () =>
+                        channel.SendMessageAsync(embed: Embeds.Simple($"🕌 Hora de **{label}** en **{city.City}** ({day.Times[key]:HH\\:mm}).", Embeds.ColorOf(template))));
     }
 
     /// <summary>Se avisa en los cinco minutos siguientes a la hora, por si el bot estaba ocupado o arrancando.</summary>
@@ -105,21 +104,20 @@ public class DailyVerseFeature(GuildRegistry registry, Database db, DiscordSocke
 
     public TimeSpan Interval => TimeSpan.FromMinutes(10);
 
-    public async Task TickAsync(CancellationToken ct)
-    {
-        foreach (var guild in client.Guilds)
-        {
-            if (registry.Template(guild.Id) is not { Features.DailyVerse: { } config } template) continue;
-            if (registry.TextChannel(guild, config.Channel) is not { } channel) continue;
-            var now = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, template.Zone);
-            if (now.Hour < config.Hour) continue;
+    public Task TickAsync(CancellationToken ct) => client.ForEachGuildAsync(guild => TickAsync(guild, ct), ct);
 
-            await Feed.PublishOnceAsync(db, guild.Id, "verse", $"{now:yyyy-MM-dd}", async () =>
-            {
-                var url = $"https://api.alquran.cloud/v1/ayah/{Casino.Between(1, VerseCount)}/editions/quran-uthmani,{Uri.EscapeDataString(config.Edition)}";
-                await channel.SendMessageAsync(embed: Build(template, await feeds.GetAsync(url, ct)));
-            });
-        }
+    private async Task TickAsync(SocketGuild guild, CancellationToken ct)
+    {
+        if (registry.Template(guild.Id) is not { Features.DailyVerse: { } config } template) return;
+        if (registry.TextChannel(guild, config.Channel) is not { } channel) return;
+        var now = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, template.Zone);
+        if (now.Hour < config.Hour) return;
+
+        await Feed.PublishOnceAsync(db, guild.Id, "verse", $"{now:yyyy-MM-dd}", async () =>
+        {
+            var url = $"https://api.alquran.cloud/v1/ayah/{Casino.Between(1, VerseCount)}/editions/quran-uthmani,{Uri.EscapeDataString(config.Edition)}";
+            await channel.SendMessageAsync(embed: Build(template, await feeds.GetAsync(url, ct)));
+        });
     }
 
     public static Embed Build(ServerTemplate template, JObject response)

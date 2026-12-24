@@ -170,6 +170,26 @@ public sealed partial class FakeDiscord
 
     // ---------------------------------------------------------------- gateway
 
+    /// <summary>Con muchos miembros, el servidor llega solo con el bot y el resto se pide aparte y tarda.</summary>
+    public bool LargeGuilds { get; set; }
+
+    private JToken GuildCreate(JObject guild) => Snapshot(() =>
+    {
+        var copy = (JObject)guild.DeepClone();
+        if (LargeGuilds) copy["members"] = new JArray(copy["members"]!.Where(m => (ulong)m["user"]!["id"]! == BotId));
+        copy["large"] = LargeGuilds;
+        return copy;
+    });
+
+    private async Task SendMembersAsync(ulong id)
+    {
+        if (LargeGuilds) await Task.Delay(700);
+        Dispatch("GUILD_MEMBERS_CHUNK", new JObject
+        {
+            ["guild_id"] = id.ToString(), ["members"] = Snapshot(() => Guilds[id]["members"]!.DeepClone()), ["chunk_index"] = 0, ["chunk_count"] = 1
+        });
+    }
+
     public void Configure(DiscordSocketConfig config)
     {
         config.RestClientProvider = _ => new FakeRest(this);
@@ -200,14 +220,11 @@ public sealed partial class FakeDiscord
                     ["guilds"] = new JArray(Guilds.Keys.Select(g => new JObject { ["id"] = g.ToString(), ["unavailable"] = true })),
                     ["application"] = new JObject { ["id"] = BotId.ToString(), ["flags"] = ApplicationFlags }, ["private_channels"] = new JArray(), ["relationships"] = new JArray()
                 });
-                foreach (var guild in Guilds.Values.ToList()) Dispatch("GUILD_CREATE", Snapshot(() => guild.DeepClone()));
+                foreach (var guild in Guilds.Values.ToList()) Dispatch("GUILD_CREATE", GuildCreate(guild));
                 break;
             case 8:
                 foreach (var id in message["d"]!["guild_id"] is JArray many ? many.Select(x => (ulong)x) : [(ulong)message["d"]!["guild_id"]!])
-                    Dispatch("GUILD_MEMBERS_CHUNK", new JObject
-                    {
-                        ["guild_id"] = id.ToString(), ["members"] = Snapshot(() => Guilds[id]["members"]!.DeepClone()), ["chunk_index"] = 0, ["chunk_count"] = 1
-                    });
+                    _ = SendMembersAsync(id);
                 break;
         }
     }

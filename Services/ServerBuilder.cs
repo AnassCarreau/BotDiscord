@@ -110,7 +110,9 @@ public class ServerBuilder(
 
             _existing = (await _guild.GetChannelsAsync()).ToList();
             var fresh = IsFresh(_existing, _guild.ApproximateMemberCount ?? int.MaxValue);
-            owner._db.SetGuild(guildId, template.Id, GuildState.Building);
+            // Al repasar un servidor ya montado, los módulos siguen activos aunque algo falle.
+            if (owner._db.GetGuild(guildId) != (template.Id, GuildState.Ready))
+                owner._db.SetGuild(guildId, template.Id, GuildState.Building);
 
             await StepAsync("🎭 Creando roles", CreateRolesAsync);
             await StepAsync("↕️ Ordenando roles", OrderRolesAsync, critical: false);

@@ -4,6 +4,7 @@ using Discord.Interactions;
 using Discord.Rest;
 using Discord.WebSocket;
 using DiscordServerSetup.Core;
+using DiscordServerSetup.Features;
 using DiscordServerSetup.Models;
 using DiscordServerSetup.Services;
 using DiscordServerSetup.Storage;
@@ -14,7 +15,8 @@ namespace DiscordServerSetup.Modules;
 [DefaultMemberPermissions(GuildPermission.Administrator)]
 [RequireUserPermission(GuildPermission.Administrator)]
 public class ServerModule(
-    GuildSetup setup, TemplateStore templates, Database db, DiscordRestClient rest, DiscordRawApi api, AppConfig config) : GuildModule
+    GuildSetup setup, TemplateStore templates, Database db, DiscordRestClient rest, DiscordRawApi api, AppConfig config,
+    ExternalBotsFeature externalBots) : GuildModule
 {
     [SlashCommand("crear", "Monta el servidor completo a partir de una plantilla")]
     public async Task Create([Summary("plantilla", "Tipo de servidor"), Autocomplete(typeof(TemplateAutocomplete))] string plantilla)
@@ -29,7 +31,9 @@ public class ServerModule(
             .WithTitle($"{template.Emoji} {template.Name}")
             .WithDescription($"{template.Description}\n\nSe crearán hasta **{template.Roles.Count} roles** y **{template.AllChannels.Count()} canales** " +
                              $"en {template.Categories.Count} categorías. También se activará Comunidad y se configurará AutoMod.\n\n" +
-                             "No se borra ningún canal ni rol tuyo. Lo que ya exista con el mismo nombre se reutiliza.")
+                             "**Tus canales y roles no se borran**, y lo que tenga el mismo nombre se reutiliza.\n\n" +
+                             "⚠️ Sí se sustituyen estos ajustes: permisos de @everyone, nivel de verificación, filtro de contenido, notificaciones, " +
+                             "idioma, y canales de normas, sistema y ausentes. Los roles que ya tengas quedarán entre los de miembro y los del equipo.")
             .WithColor(Embeds.ColorOf(template)).Build();
         await RespondAsync(embed: embed, ephemeral: true, components: new ComponentBuilder()
             .WithButton("Montar servidor", $"server:create:{template.Id}", ButtonStyle.Success, new Emoji("🚀")).Build());
@@ -76,6 +80,7 @@ public class ServerModule(
                 _ = ShowAsync(m => { m.Content = ""; m.Embed = Embeds.Simple(text); m.Components = empty; });
             });
             await ShowAsync(m => { m.Embed = GuildSetup.Describe(template, report); m.Components = empty; });
+            await externalBots.CatchUpAsync(Context.Guild);   // bots del catálogo que ya estaban en el servidor
         }
         catch (SetupException ex)
         {

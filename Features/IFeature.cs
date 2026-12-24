@@ -1,5 +1,6 @@
 using Discord.Rest;
 using Discord.WebSocket;
+using DiscordServerSetup.Core;
 using DiscordServerSetup.Models;
 using DiscordServerSetup.Services;
 
@@ -24,4 +25,18 @@ public interface IScheduledFeature
     TimeSpan Interval { get; }
 
     Task TickAsync(CancellationToken ct);
+}
+
+public static class GuildLoop
+{
+    /// <summary>Recorre los servidores de forma aislada: el fallo de uno no deja sin servicio a los demás.</summary>
+    public static async Task ForEachGuildAsync(this DiscordSocketClient client, Func<SocketGuild, Task> work, CancellationToken ct)
+    {
+        foreach (var guild in client.Guilds)
+        {
+            ct.ThrowIfCancellationRequested();
+            try { await work(guild); }
+            catch (Exception ex) when (!ct.IsCancellationRequested) { Log.Error($"Tarea periódica en '{guild.Name}'", ex); }
+        }
+    }
 }

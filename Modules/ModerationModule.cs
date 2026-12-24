@@ -80,8 +80,9 @@ public class ModerationModule(Database db, LogsFeature logs) : GuildModule
             if (locked)
             {
                 // Se recuerda el valor anterior: al abrir, un canal de solo lectura debe seguir siéndolo.
-                if (db.GetResourceExtra(Context.Guild.Id, "lock", key) != null) continue;
-                db.SetResource(Context.Guild.Id, "lock", key, roleId, current.SendMessages.ToString());
+                // Si ya hay uno guardado se conserva, pero se cierra igual: /servidor reparar pudo reabrirlo.
+                if (db.GetResourceExtra(Context.Guild.Id, "lock", key) == null)
+                    db.SetResource(Context.Guild.Id, "lock", key, roleId, current.SendMessages.ToString());
                 await channel.AddPermissionOverwriteAsync(role, current.Modify(sendMessages: PermValue.Deny));
             }
             else if (Enum.TryParse<PermValue>(db.GetResourceExtra(Context.Guild.Id, "lock", key), out var previous))

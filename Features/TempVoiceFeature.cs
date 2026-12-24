@@ -46,9 +46,10 @@ public class TempVoiceFeature(GuildRegistry registry, Database db) : IEventFeatu
         var room = await guild.CreateVoiceChannelAsync(Text.Truncate(name, 100), p =>
         {
             p.CategoryId = hub.CategoryId;
+            // Sin Speak: un permiso de usuario prevalecería sobre el rol de silenciado.
             p.PermissionOverwrites = hub.PermissionOverwrites
                 .Append(new Overwrite(member.Id, PermissionTarget.User, new OverwritePermissions(
-                    (ulong)(ChannelPermission.ViewChannel | ChannelPermission.Connect | ChannelPermission.Speak), 0)))
+                    (ulong)(ChannelPermission.ViewChannel | ChannelPermission.Connect), 0)))
                 .ToList();
         });
         db.AddTempVoice(room.Id, guild.Id, member.Id);

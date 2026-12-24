@@ -106,6 +106,15 @@ public static class TemplateExporter
                 Topic = c switch { IVoiceChannel => null, ITextChannel t => t.Topic, IForumChannel f => f.Topic, _ => null },
                 Slowmode = c is ITextChannel text and not (IVoiceChannel or INewsChannel) && text.SlowModeInterval > 0 ? text.SlowModeInterval : null,
                 UserLimit = c is IVoiceChannel { UserLimit: > 0 } voice and not IStageChannel ? voice.UserLimit : null,
+                Bitrate = c is IVoiceChannel v and not IStageChannel ? v.Bitrate : null,
+                RequireTag = c is IForumChannel withFlags && withFlags.Flags.HasFlag(ChannelFlags.RequireTag) ? true : null,
+                DefaultLayout = c is IForumChannel { DefaultLayout: not ForumLayout.Default } shown ? shown.DefaultLayout.ToString() : null,
+                ForumTags = c is IForumChannel tagged ? tagged.Tags.Select(t => new ForumTagConfig
+                {
+                    Name = t.Name,
+                    Emoji = t.Emoji is Emoji emoji ? emoji.Name : null,   // los personalizados no existen en otro servidor
+                    ModOnly = t.IsModerated
+                }).ToList() : [],
                 Position = i,
                 Permissions = Permissions(c)
             }).ToList();

@@ -18,22 +18,19 @@ public class FreeGamesFeature(GuildRegistry registry, Database db, DiscordSocket
 
     public async Task TickAsync(CancellationToken ct)
     {
-        var targets = client.Guilds
-            .Select(g => (Guild: g, Config: registry.Feature(g.Id, f => f.FreeGames)))
-            .Where(t => t.Config != null).ToList();
-        if (targets.Count == 0) return;
+        if (!client.Guilds.Any(g => registry.Feature(g.Id, f => f.FreeGames) != null)) return;
 
         var games = Parse(await feeds.GetAsync(Source, ct), DateTimeOffset.UtcNow);
-        foreach (var (guild, config) in targets)
+        await client.ForEachGuildAsync(async guild =>
         {
-            if (registry.TextChannel(guild, config!.Channel) is not { } channel) continue;
+            if (registry.Feature(guild.Id, f => f.FreeGames) is not { } config || registry.TextChannel(guild, config.Channel) is not { } channel) return;
             var ping = registry.Role(guild, config.PingRole);
             foreach (var game in games)
                 await Feed.PublishOnceAsync(db, guild.Id, "freegame", $"{game.Id}:{game.EndsAt:yyyy-MM-dd}", () =>
                     channel.SendMessageAsync(ping?.Mention, embed: Build(game),
                         components: new ComponentBuilder().WithButton("Conseguirlo", style: ButtonStyle.Link, url: game.Url).Build(),
                         allowedMentions: ping == null ? AllowedMentions.None : new AllowedMentions { RoleIds = [ping.Id] }));
-        }
+        }, ct);
     }
 
     /// <summary>Extrae los juegos con un descuento del 100 % activo ahora mismo.</summary>

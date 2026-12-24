@@ -25,20 +25,19 @@ public class LevelsFeature(GuildRegistry registry, Database db, DiscordSocketCli
     }
 
     /// <summary>Experiencia de voz: hace falta compañía y no estar ensordecido ni en el canal de ausentes.</summary>
-    public async Task TickAsync(CancellationToken ct)
+    public Task TickAsync(CancellationToken ct) => client.ForEachGuildAsync(guild => TickAsync(guild, ct), ct);
+
+    private async Task TickAsync(SocketGuild guild, CancellationToken ct)
     {
-        foreach (var guild in client.Guilds)
+        if (registry.Feature(guild.Id, f => f.Levels) is not { VoiceXpPerMinute: > 0 } config) return;
+        foreach (var channel in guild.VoiceChannels.Where(v => v.Id != guild.AFKChannel?.Id))
         {
-            if (registry.Feature(guild.Id, f => f.Levels) is not { VoiceXpPerMinute: > 0 } config) continue;
-            foreach (var channel in guild.VoiceChannels.Where(v => v.Id != guild.AFKChannel?.Id))
+            var active = channel.ConnectedUsers.Where(u => u is { IsBot: false, IsSelfDeafened: false, IsDeafened: false }).ToList();
+            if (active.Count < 2) continue;
+            foreach (var user in active)
             {
-                var active = channel.ConnectedUsers.Where(u => u is { IsBot: false, IsSelfDeafened: false, IsDeafened: false }).ToList();
-                if (active.Count < 2) continue;
-                foreach (var user in active)
-                {
-                    var (before, after) = db.AddXp(guild.Id, user.Id, config.VoiceXpPerMinute);
-                    await HandleGainAsync(user, config, before, after, null);
-                }
+                var (before, after) = db.AddXp(guild.Id, user.Id, config.VoiceXpPerMinute);
+                await HandleGainAsync(user, config, before, after, null);
             }
         }
     }

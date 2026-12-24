@@ -75,7 +75,11 @@ public class TempVoiceModule(TempVoiceFeature voice) : GuildModule
     /// <summary>Quien ya está dentro no se ve afectado: Discord solo comprueba Conectar al entrar.</summary>
     private static async Task SetConnectAsync(SocketVoiceChannel channel, bool open)
     {
-        foreach (var overwrite in channel.PermissionOverwrites.Where(o => o.TargetType == PermissionTarget.Role).ToList())
+        var overwrites = channel.PermissionOverwrites.Where(o => o.TargetType == PermissionTarget.Role).ToList();
+        var everyone = channel.Guild.EveryoneRole.Id;
+        if (!open && overwrites.All(o => o.TargetId != everyone))
+            overwrites.Add(new Overwrite(everyone, PermissionTarget.Role, OverwritePermissions.InheritAll));
+        foreach (var overwrite in overwrites)
         {
             // Donde el rol no ve el canal, abrir la sala no debe darle acceso.
             if (overwrite.Permissions.ViewChannel == PermValue.Deny) continue;

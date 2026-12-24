@@ -108,7 +108,8 @@ public class ExternalBotsFeature(
             if (registry.Channel<SocketGuildChannel>(guild, name) is { } channel)
                 await channel.AddPermissionOverwriteAsync(user,
                     new OverwritePermissions(channel is SocketVoiceChannel ? TextAccess | VoiceAccess : TextAccess, 0));
-        await organizer.OrganizeAsync(guild.Id, template);
+        try { await organizer.OrganizeAsync(guild.Id, template); }
+        catch (Exception ex) { Log.Warn($"No se pudo colocar el rol de {bot.Name}: {ex.Message}"); }
         db.SetResource(guild.Id, Kind, entry.Id, user.Id);
 
         await RefreshAsync(guild.Id, template);

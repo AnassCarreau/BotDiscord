@@ -26,11 +26,14 @@ public static class RolePlanner
         var ordered = movable
             .OrderBy(r => r.Slot)
             .ThenBy(r => r.Slot is RoleSlot.Member or RoleSlot.Staff ? r.TemplateOrder : r.CurrentPosition)
-            .ThenBy(r => r.Id)
+            .ThenByDescending(r => r.Id)
             .ToList();
 
-        var plan = ordered.Select((r, i) => (r.Id, Position: i + 1)).ToList();
-        var alreadyOrdered = ordered.Select((r, i) => r.CurrentPosition == i + 1).All(same => same);
-        return alreadyOrdered ? [] : plan;
+        var current = ordered.OrderBy(r => r.CurrentPosition).ThenByDescending(r => r.Id);
+        return ordered.SequenceEqual(current) ? [] : ordered.Select((r, i) => (r.Id, Position: i + 1)).ToList();
     }
+
+    /// <summary>Jerarquía de Discord: dos roles pueden compartir posición, y entonces manda el más antiguo.</summary>
+    public static bool IsBelow((int Position, ulong Id) role, (int Position, ulong Id) other) =>
+        role.Position < other.Position || role.Position == other.Position && role.Id > other.Id;
 }

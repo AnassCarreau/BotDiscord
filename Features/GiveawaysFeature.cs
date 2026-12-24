@@ -49,6 +49,7 @@ public class GiveawaysFeature(GuildRegistry registry, Database db, DiscordSocket
     {
         var guild = client.GetGuild(giveaway.GuildId);
         if (guild is not { IsConnected: true }) return false;   // se reintentará cuando el servidor esté disponible
+        await EnsureMembersAsync(guild);
         if (!db.CloseGiveaway(giveaway.Id)) return false;
 
         var channel = guild.GetTextChannel(giveaway.ChannelId);
@@ -70,8 +71,15 @@ public class GiveawaysFeature(GuildRegistry registry, Database db, DiscordSocket
         if (db.GetGiveaway(guild.Id, id) is not { } giveaway) return "No existe ese sorteo.";
         if (giveaway.IsOpen) return "Ese sorteo todavía no ha terminado.";
         if (guild.GetTextChannel(giveaway.ChannelId) is not { } channel) return "El canal del sorteo ya no existe.";
+        await EnsureMembersAsync(guild);
         await AnnounceAsync(channel, giveaway, PickWinners(guild, giveaway));
         return "🎲 Nuevos ganadores elegidos.";
+    }
+
+    /// <summary>Recién arrancado, el bot aún no conoce a todos los miembros y descartaría a los participantes.</summary>
+    private static async Task EnsureMembersAsync(SocketGuild guild)
+    {
+        if (!guild.HasAllMembers) await guild.DownloadUsersAsync().WaitAsync(TimeSpan.FromSeconds(60));
     }
 
     private List<ulong> PickWinners(SocketGuild guild, Giveaway giveaway) =>

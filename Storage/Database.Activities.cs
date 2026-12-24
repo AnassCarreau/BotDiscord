@@ -32,6 +32,9 @@ public sealed partial class Database
     public bool CloseTicket(long id) =>
         Execute("UPDATE tickets SET is_open = 0 WHERE id = $id AND is_open = 1", ("id", id)) == 1;
 
+    /// <summary>Tickets que se quedaron sin canal porque el bot se apagó mientras los abría.</summary>
+    public int CloseUnfinishedTickets() => Execute("UPDATE tickets SET is_open = 0 WHERE is_open = 1 AND channel_id IS NULL");
+
     public void ReopenTicket(long id) => Execute("UPDATE tickets SET is_open = 1 WHERE id = $id", ("id", id));
 
     public Ticket? GetTicketByChannel(ulong channelId) =>

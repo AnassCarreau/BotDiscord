@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using Discord;
 using Discord.Interactions;
 using Discord.WebSocket;
@@ -97,6 +98,8 @@ internal static class Leaderboard
 
 public class EconomyModule(GuildRegistry registry, Database db) : GuildModule
 {
+    private static readonly ConcurrentDictionary<(ulong Guild, ulong User), bool> Buying = new();
+
     private EconomyConfig Config => registry.Feature(Context.Guild.Id, f => f.Economy)!;
     private string Money(long amount) => $"{Config.Symbol} **{Text.Number(amount)}** {Config.Currency}";
 
@@ -222,7 +225,17 @@ public class EconomyModule(GuildRegistry registry, Database db) : GuildModule
             await ReplyPrivateAsync("Ese artículo ya no está a la venta.");
             return;
         }
-        if (Member.Roles.Contains(role)) { await ReplyPrivateAsync($"Ya tienes {role.Mention}."); return; }
+        var buyer = (Context.Guild.Id, Member.Id);
+        if (!Buying.TryAdd(buyer, true)) { await ReplyPrivateAsync("Todavía estoy tramitando tu compra anterior."); return; }
+        try { await PurchaseAsync(item, role); }
+        finally { Buying.TryRemove(buyer, out _); }
+    }
+
+    private async Task PurchaseAsync(ShopItem item, SocketRole role)
+    {
+        // Se pregunta a Discord: la copia local tarda en enterarse de una compra recién hecha.
+        var owned = (await Context.Client.Rest.GetGuildUserAsync(Context.Guild.Id, Member.Id)).RoleIds;
+        if (owned.Contains(role.Id)) { await ReplyPrivateAsync($"Ya tienes {role.Mention}."); return; }
         if (!db.TryWithdraw(Context.Guild.Id, Member.Id, item.Price)) { await ReplyPrivateAsync("No tienes dinero suficiente."); return; }
 
         try { await Member.AddRoleAsync(role); }
@@ -234,7 +247,7 @@ public class EconomyModule(GuildRegistry registry, Database db) : GuildModule
         if (item.Group != null)
         {
             var others = registry.Roles(Context.Guild, Config.Shop.Where(i => i.Group == item.Group && i.Role != item.Role).Select(i => i.Role))
-                .Where(Member.Roles.Contains).ToList();
+                .Where(r => owned.Contains(r.Id)).ToList();
             if (others.Count > 0) await Member.RemoveRolesAsync(others);
         }
         await ReplyPrivateAsync($"🛍️ Has comprado {role.Mention} por {Money(item.Price)}.");

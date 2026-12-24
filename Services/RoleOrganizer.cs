@@ -14,13 +14,13 @@ public class RoleOrganizer(DiscordRestClient rest, Database db)
     {
         var guild = await rest.GetGuildAsync(guildId);
         var me = await guild.GetCurrentUserAsync();
-        var top = me.RoleIds.Select(guild.GetRole).OfType<RestRole>().Max(r => r.Position);
+        var top = me.RoleIds.Select(guild.GetRole).OfType<RestRole>().OrderByDescending(r => r.Position).ThenBy(r => r.Id).First();
 
         var fromTemplate = new Dictionary<ulong, RoleConfig>();
         foreach (var config in template.Roles)
             if (db.GetResource(guildId, "role", config.Name) is { } id) fromTemplate[id] = config;
 
-        var movable = guild.Roles.Where(r => r.Id != guild.EveryoneRole.Id && r.Position < top).ToList();
+        var movable = guild.Roles.Where(r => r.Id != guild.EveryoneRole.Id && RolePlanner.IsBelow((r.Position, r.Id), (top.Position, top.Id))).ToList();
         var plan = RolePlanner.Plan(movable.Select(r =>
         {
             var known = fromTemplate.TryGetValue(r.Id, out var config);

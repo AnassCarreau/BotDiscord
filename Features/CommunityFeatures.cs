@@ -14,28 +14,27 @@ public class BirthdaysFeature(GuildRegistry registry, Database db, DiscordSocket
 
     public TimeSpan Interval => TimeSpan.FromMinutes(5);
 
-    public async Task TickAsync(CancellationToken ct)
+    public Task TickAsync(CancellationToken ct) => client.ForEachGuildAsync(guild => TickAsync(guild, ct), ct);
+
+    private async Task TickAsync(SocketGuild guild, CancellationToken ct)
     {
-        foreach (var guild in client.Guilds)
+        if (registry.Template(guild.Id) is not { Features.Birthdays: { } config } template) return;
+        var now = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, template.Zone);
+        var today = db.GetBirthdays(guild.Id).Where(b => IsToday(b.Day, b.Month, now.Date))
+            .Select(b => guild.GetUser(b.UserId)).OfType<SocketGuildUser>().ToList();
+
+        if (registry.Role(guild, config.Role) is { } role)
         {
-            if (registry.Template(guild.Id) is not { Features.Birthdays: { } config } template) continue;
-            var now = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, template.Zone);
-            var today = db.GetBirthdays(guild.Id).Where(b => IsToday(b.Day, b.Month, now.Date))
-                .Select(b => guild.GetUser(b.UserId)).OfType<SocketGuildUser>().ToList();
-
-            if (registry.Role(guild, config.Role) is { } role)
-            {
-                foreach (var user in role.Members.Except(today).ToList()) await user.RemoveRoleAsync(role);
-                foreach (var user in today.Where(u => !u.Roles.Contains(role))) await user.AddRoleAsync(role);
-            }
-
-            if (now.Hour < AnnounceHour || registry.TextChannel(guild, config.Channel) is not { } channel) continue;
-            foreach (var user in today)
-                await Feed.PublishOnceAsync(db, guild.Id, "birthday", $"{now:yyyy-MM-dd}:{user.Id}", () =>
-                    channel.SendMessageAsync(
-                        Text.Fill(config.Message, ("usuario", user.Mention), ("nombre", Format.Sanitize(user.DisplayName)), ("servidor", guild.Name)),
-                        allowedMentions: new AllowedMentions { UserIds = [user.Id] }));
+            foreach (var user in role.Members.Except(today).ToList()) await user.RemoveRoleAsync(role);
+            foreach (var user in today.Where(u => !u.Roles.Contains(role))) await user.AddRoleAsync(role);
         }
+
+        if (now.Hour < AnnounceHour || registry.TextChannel(guild, config.Channel) is not { } channel) return;
+        foreach (var user in today)
+            await Feed.PublishOnceAsync(db, guild.Id, "birthday", $"{now:yyyy-MM-dd}:{user.Id}", () =>
+                channel.SendMessageAsync(
+                    Text.Fill(config.Message, ("usuario", user.Mention), ("nombre", Format.Sanitize(user.DisplayName)), ("servidor", guild.Name)),
+                    allowedMentions: new AllowedMentions { UserIds = [user.Id] }));
     }
 
     /// <summary>Quien nació un 29 de febrero lo celebra el 28 los años que no son bisiestos.</summary>
@@ -68,15 +67,14 @@ public class MemberCounterFeature(GuildRegistry registry, DiscordSocketClient cl
     /// <summary>Discord solo permite renombrar un canal dos veces cada diez minutos.</summary>
     public TimeSpan Interval => TimeSpan.FromMinutes(10);
 
-    public async Task TickAsync(CancellationToken ct)
+    public Task TickAsync(CancellationToken ct) => client.ForEachGuildAsync(guild => TickAsync(guild, ct), ct);
+
+    private async Task TickAsync(SocketGuild guild, CancellationToken ct)
     {
-        foreach (var guild in client.Guilds)
-        {
-            if (registry.Feature(guild.Id, f => f.MemberCounter) is not { } config) continue;
-            if (registry.Channel<SocketVoiceChannel>(guild, config.Channel) is not { } channel) continue;
-            var name = Text.Fill(config.Format, ("miembros", Text.Number(guild.MemberCount)));
-            if (channel.Name != name) await channel.ModifyAsync(c => c.Name = name);
-        }
+        if (registry.Feature(guild.Id, f => f.MemberCounter) is not { } config) return;
+        if (registry.Channel<SocketVoiceChannel>(guild, config.Channel) is not { } channel) return;
+        var name = Text.Fill(config.Format, ("miembros", Text.Number(guild.MemberCount)));
+        if (channel.Name != name) await channel.ModifyAsync(c => c.Name = name);
     }
 }
 

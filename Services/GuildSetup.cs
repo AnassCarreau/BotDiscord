@@ -14,7 +14,11 @@ public class GuildSetup(
     AppConfig config, Database db, TemplateStore templates, ServerBuilder builder,
     DiscordRestClient rest, ExternalBotsFeature externalBots)
 {
+    private const int MaxAttempts = 3;
     private readonly ConcurrentDictionary<ulong, bool> _inProgress = new();
+
+    /// <summary>Espera antes de reintentar un montaje que ha fallado. Crece con cada intento.</summary>
+    internal TimeSpan RetryDelay { get; set; } = TimeSpan.FromSeconds(15);
 
     public async Task HandleAsync(SocketGuild guild, bool justJoined)
     {
@@ -54,17 +58,38 @@ public class GuildSetup(
         }
 
         Log.Info($"🏗️ Montando '{guild.Name}' con la plantilla {template.Name}{(interrupted ? " (continuando)" : "")}...");
-        try
+        for (var attempt = 1; ; attempt++)
         {
-            await RunAsync(guild.Id, template, new BuildOptions(RemoveDefaultChannels: config.Settings.RemoveDefaultChannels),
-                step => Log.Info($"   [{guild.Name}] {step}"));
-            await externalBots.CatchUpAsync(guild);
+            try
+            {
+                await RunAsync(guild.Id, template, new BuildOptions(RemoveDefaultChannels: config.Settings.RemoveDefaultChannels),
+                    step => Log.Info($"   [{guild.Name}] {step}"));
+                break;
+            }
+            catch (SetupException ex)
+            {
+                Log.Error($"'{guild.Name}': {ex.Message}");
+                return;
+            }
+            catch (Exception ex) when (attempt < MaxAttempts)
+            {
+                Log.Warn($"'{guild.Name}': {ex.Message}. Continúo en {RetryDelay * attempt:g}.");
+                await Task.Delay(RetryDelay * attempt);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"No se pudo terminar de montar '{guild.Name}'", ex);
+                if (WritableChannel(guild) is { } channel)
+                    await channel.SendMessageAsync(embed: Embeds.Simple(
+                        "❌ No he podido terminar de montar el servidor. Usa **/servidor crear** para continuar donde se quedó.", Embeds.Bad));
+                return;
+            }
         }
-        catch (SetupException ex)
-        {
-            Log.Error($"'{guild.Name}': {ex.Message}");
-        }
+        await externalBots.CatchUpAsync(guild);
     }
+
+    private static SocketTextChannel? WritableChannel(SocketGuild guild) =>
+        guild.SystemChannel ?? guild.TextChannels.OrderBy(c => c.Position).FirstOrDefault(c => guild.CurrentUser.GetPermissions(c).SendMessages);
 
     public async Task<BuildReport> RunAsync(ulong guildId, ServerTemplate template, BuildOptions options, Action<string>? progress = null)
     {
@@ -97,11 +122,9 @@ public class GuildSetup(
     private async Task GreetAsync(SocketGuild guild)
     {
         if (!db.TryPublish(guild.Id, "greeting", $"{guild.CurrentUser.JoinedAt:O}")) return;
-        var channel = guild.SystemChannel ?? guild.TextChannels.OrderBy(c => c.Position)
-            .FirstOrDefault(c => guild.CurrentUser.GetPermissions(c).SendMessages);
-        if (channel != null)
+        if (WritableChannel(guild) is { } channel)
             await channel.SendMessageAsync(embed: Embeds.Simple(
                 "👋 Este servidor ya tiene contenido, así que no lo he tocado.\n" +
-                "Un administrador puede usar **/servidor crear** para elegir una plantilla. Solo añade; nunca borra tus canales."));
+                "Un administrador puede usar **/servidor crear** para elegir una plantilla. No borra nada tuyo, y antes de empezar te enseña qué va a cambiar."));
     }
 }

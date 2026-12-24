@@ -72,6 +72,7 @@ public sealed class BotHost : IAsyncDisposable
 
     public async Task StartAsync()
     {
+        _services.GetRequiredService<Database>().CloseUnfinishedTickets();
         _client.Log += Log.FromDiscord;
         _interactions.Log += Log.FromDiscord;
         _interactions.InteractionExecuted += OnExecutedAsync;
@@ -132,10 +133,27 @@ public sealed class BotHost : IAsyncDisposable
             Log.Info("   Crea un servidor vacío en Discord, abre ese enlace y elígelo: se montará solo.");
 
         _services.GetRequiredService<Database>().PrunePublished(TimeSpan.FromDays(90));
-        await _interactions.RegisterCommandsGloballyAsync();
-        await _client.SetCustomStatusAsync("Usa /ayuda");
         foreach (var feature in _services.GetServices<IScheduledFeature>())
             _ = Task.Run(() => ScheduleAsync(feature, _stop.Token));
+        await RegisterCommandsAsync();
+        await _client.SetCustomStatusAsync("Usa /ayuda");
+    }
+
+    private async Task RegisterCommandsAsync()
+    {
+        while (true)
+        {
+            try
+            {
+                await _interactions.RegisterCommandsGloballyAsync();
+                return;
+            }
+            catch (Exception ex) when (!_stop.IsCancellationRequested)
+            {
+                Log.Error("No se pudieron registrar los comandos. Reintento en un minuto", ex);
+                await Task.Delay(TimeSpan.FromMinutes(1), _stop.Token);
+            }
+        }
     }
 
     /// <summary>Administrador es necesario para activar Comunidad, crear roles de staff y ver todos los canales.</summary>
