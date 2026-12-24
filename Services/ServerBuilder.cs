@@ -110,6 +110,9 @@ public class ServerBuilder(
 
             _existing = (await _guild.GetChannelsAsync()).ToList();
             var fresh = IsFresh(_existing, _guild.ApproximateMemberCount ?? int.MaxValue);
+            // Las salas de los miembros llevan el nombre que ellos quieran: nunca se toman por un canal de la plantilla.
+            var rooms = owner._db.GetTempVoices(guildId).ToHashSet();
+            _existing.RemoveAll(c => rooms.Contains(c.Id));
             // Al repasar un servidor ya montado, los módulos siguen activos aunque algo falle.
             if (owner._db.GetGuild(guildId) != (template.Id, GuildState.Ready))
                 owner._db.SetGuild(guildId, template.Id, GuildState.Building);

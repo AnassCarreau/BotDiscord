@@ -19,7 +19,7 @@
             {
               "Target": "everyone",
               "Allow": [ "ViewChannel" ],
-              "Deny": [ "SendMessages" ]
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
             }
           ]
         },
@@ -32,7 +32,7 @@
             {
               "Target": "everyone",
               "Allow": [ "ViewChannel" ],
-              "Deny": [ "SendMessages" ]
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
             },
             {
               "Target": "✅ Halal",
@@ -49,7 +49,7 @@
             {
               "Target": "everyone",
               "Allow": [ "ViewChannel" ],
-              "Deny": [ "SendMessages" ]
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
             }
           ]
         },
@@ -62,7 +62,7 @@
             {
               "Target": "everyone",
               "Allow": [ "ViewChannel" ],
-              "Deny": [ "SendMessages" ]
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
             }
           ]
         },
@@ -75,7 +75,7 @@
             {
               "Target": "everyone",
               "Allow": [ "ViewChannel", "ReadMessageHistory", "AddReactions" ],
-              "Deny": [ "SendMessages" ]
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
             }
           ]
         },
@@ -88,7 +88,7 @@
             {
               "Target": "everyone",
               "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-              "Deny": [ "SendMessages", "AddReactions" ]
+              "Deny": [ "SendMessages", "AddReactions", "CreatePublicThreads" ]
             }
           ]
         },
@@ -100,7 +100,7 @@
           "Permissions": [
             {
               "Target": "everyone",
-              "Deny": [ "ViewChannel", "SendMessages" ]
+              "Deny": [ "ViewChannel", "SendMessages", "CreatePublicThreads" ]
             },
             {
               "Target": "✅ Halal",
@@ -141,7 +141,7 @@
             {
               "Target": "everyone",
               "Allow": [ "ViewChannel" ],
-              "Deny": [ "SendMessages" ]
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
             }
           ]
         },
@@ -154,7 +154,7 @@
             {
               "Target": "everyone",
               "Allow": [ "ViewChannel" ],
-              "Deny": [ "SendMessages" ]
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
             }
           ]
         }
@@ -212,7 +212,7 @@
             {
               "Target": "✅ Halal",
               "Allow": [ "ViewChannel" ],
-              "Deny": [ "SendMessages" ]
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
             }
           ]
         },
@@ -399,12 +399,12 @@
             {
               "Target": "✅ Halal",
               "Allow": [ "ViewChannel", "ReadMessageHistory" ],
-              "Deny": [ "SendMessages" ]
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
             },
             {
               "Target": "🎮 Vicioso",
               "Allow": [ "ViewChannel" ],
-              "Deny": [ "SendMessages" ]
+              "Deny": [ "SendMessages", "CreatePublicThreads" ]
             }
           ]
         },
@@ -571,7 +571,7 @@
           "Permissions": [
             {
               "Target": "everyone",
-              "Deny": [ "ViewChannel", "SendMessages" ]
+              "Deny": [ "ViewChannel", "SendMessages", "CreatePublicThreads" ]
             },
             {
               "Target": "✅ Halal",

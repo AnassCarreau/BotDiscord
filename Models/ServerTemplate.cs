@@ -48,6 +48,9 @@ public class ServerSettingsConfig
     /// <summary>Rol que reciben los bots externos al entrar.</summary>
     public string? BotRole { get; set; }
 
+    /// <summary>Rol que silencia. Quien lo tenga tampoco puede publicar a través del bot.</summary>
+    public string? MutedRole { get; set; }
+
     /// <summary>Permisos de @everyone. Null = no se tocan.</summary>
     public List<string>? EveryonePermissions { get; set; }
 

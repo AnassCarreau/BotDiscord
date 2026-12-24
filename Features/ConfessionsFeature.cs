@@ -27,6 +27,10 @@ public class ConfessionsFeature(GuildRegistry registry, Database db) : IPanelFea
         if (registry.Template(user.Guild.Id) is not { Features.Confessions: { } config } template ||
             registry.TextChannel(user.Guild, config.Channel) is not { } channel)
             return "Las confesiones no están activas en este servidor.";
+        // Publica el bot, así que Discord no aplica los permisos del autor: hay que mirarlos aquí.
+        if (!user.GetPermissions(channel).ViewChannel) return "No tienes acceso a las confesiones. Verifícate primero.";
+        if (registry.Role(user.Guild, template.Server.MutedRole) is { } muted && user.Roles.Contains(muted))
+            return "Estás silenciado: no puedes publicar confesiones.";
         if (string.IsNullOrWhiteSpace(text)) return "La confesión está vacía.";
 
         var key = (user.Guild.Id, user.Id);

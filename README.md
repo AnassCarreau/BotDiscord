@@ -93,7 +93,7 @@ dotnet run -- invitar   # muestra el enlace de invitación
 
 ## ¿Qué pasa con un servidor que ya tiene contenido?
 
-Un servidor cuenta como nuevo si tiene como mucho 3 canales y 10 miembros. En los demás, el bot no toca nada al entrar: solo saluda y espera a que un administrador use `/servidor crear`, que **añade** lo que falta y reutiliza lo que tenga el mismo nombre. Nunca borra canales ni roles tuyos, pero sí sustituye algunos ajustes: permisos de @everyone, nivel de verificación, filtro de contenido, notificaciones, idioma, y canales de normas, sistema y ausentes. También recoloca tus roles entre los de miembro y los del equipo. El comando te lo enseña antes de empezar. Los únicos que elimina son los que crea Discord por defecto («general»), y solo si el servidor es nuevo y nadie ha escrito en ellos.
+Un servidor cuenta como nuevo si tiene como mucho 3 canales y 10 miembros. En los demás, el bot no toca nada al entrar: solo saluda y espera a que un administrador use `/servidor crear`, que **añade** lo que falta y reutiliza lo que tenga el mismo nombre. Nunca borra canales ni roles tuyos, pero sí sustituye algunos ajustes: permisos de @everyone, nivel de verificación, filtro de contenido, notificaciones, idioma, y canales de normas, sistema y ausentes. También recoloca tus roles entre los de miembro y los del equipo (los que tengan Administrador, por encima). El comando te lo enseña antes de empezar. Los únicos que elimina son los que crea Discord por defecto («general»), y solo si el servidor es nuevo y nadie ha escrito en ellos.
 
 El montaje se puede repetir o interrumpir sin duplicar nada.
 

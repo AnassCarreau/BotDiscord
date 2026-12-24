@@ -117,6 +117,7 @@ public static class TemplateValidator
         Check(s.AfkTimeoutSeconds is 60 or 300 or 900 or 1800 or 3600, "Server: AfkTimeoutSeconds debe ser 60, 300, 900, 1800 o 3600");
         Role(s.OwnerRole, "Server.OwnerRole", required: false);
         Role(s.BotRole, "Server.BotRole", required: false);
+        Role(s.MutedRole, "Server.MutedRole", required: false);
         Permissions(s.EveryonePermissions, "Server.EveryonePermissions");
         Check((PermissionParser.Dangerous & SafeParse(s.EveryonePermissions)) == 0, "Server: @everyone no puede tener permisos de moderación");
         if (s.WelcomeScreen is { } screen)

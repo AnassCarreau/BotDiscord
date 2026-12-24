@@ -33,7 +33,7 @@ public class ServerModule(
                              $"en {template.Categories.Count} categorías. También se activará Comunidad y se configurará AutoMod.\n\n" +
                              "**Tus canales y roles no se borran**, y lo que tenga el mismo nombre se reutiliza.\n\n" +
                              "⚠️ Sí se sustituyen estos ajustes: permisos de @everyone, nivel de verificación, filtro de contenido, notificaciones, " +
-                             "idioma, y canales de normas, sistema y ausentes. Los roles que ya tengas quedarán entre los de miembro y los del equipo.")
+                             "idioma, y canales de normas, sistema y ausentes. Los roles que ya tengas quedarán entre los de miembro y los del equipo, y los de administración, por encima.")
             .WithColor(Embeds.ColorOf(template)).Build();
         await RespondAsync(embed: embed, ephemeral: true, components: new ComponentBuilder()
             .WithButton("Montar servidor", $"server:create:{template.Id}", ButtonStyle.Success, new Emoji("🚀")).Build());

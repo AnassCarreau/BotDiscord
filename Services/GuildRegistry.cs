@@ -19,13 +19,12 @@ public class GuildRegistry(Database db, TemplateStore templates)
     public T? Feature<T>(ulong guildId, Func<FeaturesConfig, T?> select) where T : class =>
         Template(guildId) is { } template ? select(template.Features) : null;
 
-    public T? Channel<T>(SocketGuild guild, string? name) where T : class, IGuildChannel
-    {
-        if (string.IsNullOrEmpty(name)) return null;
-        if (db.GetResource(guild.Id, "channel", name) is { } id && guild.GetChannel(id) is T known) return known;
-        var wanted = Text.Normalize(name);
-        return guild.Channels.OfType<T>().FirstOrDefault(c => Text.Normalize(c.Name) == wanted);
-    }
+    /// <summary>
+    /// Canal creado para la plantilla, o null si lo han borrado. No se busca por nombre: cualquier miembro puede
+    /// ponerle a su sala o a un hilo el nombre del canal de registro y recibiría lo que solo debe ver el equipo.
+    /// </summary>
+    public T? Channel<T>(SocketGuild guild, string? name) where T : class, IGuildChannel =>
+        !string.IsNullOrEmpty(name) && db.GetResource(guild.Id, "channel", name) is { } id ? guild.GetChannel(id) as T : null;
 
     public SocketTextChannel? TextChannel(SocketGuild guild, string? name) => Channel<SocketTextChannel>(guild, name);
 

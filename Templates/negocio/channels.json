@@ -87,7 +87,7 @@
           "Permissions": [
             {
               "Target": "everyone",
-              "Deny": [ "ViewChannel", "SendMessages" ]
+              "Deny": [ "ViewChannel", "SendMessages", "CreatePublicThreads" ]
             },
             {
               "Target": "✅ Miembro",

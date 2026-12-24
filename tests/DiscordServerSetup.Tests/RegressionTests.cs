@@ -219,4 +219,73 @@ public class RegressionTests
         Assert.Equal(original.RequireTag, (bool?)forum["RequireTag"]);
         Assert.Contains("\"Bitrate\": 64000", files["channels.json"]);
     }
+
+    // ---- Revisión de seguridad ----
+
+    [Fact]
+    public async Task Ni_un_silenciado_ni_alguien_sin_verificar_publican_a_traves_del_bot()
+    {
+        await using var bot = new BotFixture();
+        var guild = await bot.StartWithGuildAsync();
+        var muted = bot.JoinVerified(guild, "callado", Verified);
+        var stranger = bot.Discord.Join(guild, "desconocido");
+        bot.Discord.Handle("PUT", $"guilds/{guild}/members/{muted}/roles/{bot.Discord.RoleId(guild, "🚫 Haram (Muted)")}", null);
+        await BotFixture.Until(() => bot.Host.Client.GetGuild(guild).GetUser(stranger) != null &&
+            bot.Host.Client.GetGuild(guild).GetUser(muted)?.Roles.Any(r => r.Name.Contains("Muted")) == true, "entren");
+
+        var before = bot.Discord.MessagesIn(guild, "🕵️-confesiones").Count;
+        var channel = bot.Discord.ChannelId(guild, "🕵️-confesiones");
+        Assert.Contains("silenciado", await bot.ReplyAsync(bot.Discord.SubmitModal(guild, channel, muted, "confess:send", "text", "hola")));
+        Assert.Contains("No tienes acceso", await bot.ReplyAsync(bot.Discord.SubmitModal(guild, channel, stranger, "confess:send", "text", "hola")));
+        Assert.Equal(before, bot.Discord.MessagesIn(guild, "🕵️-confesiones").Count);
+    }
+
+    [Fact]
+    public async Task Una_sala_con_el_nombre_del_registro_no_recibe_el_registro()
+    {
+        await using var bot = new BotFixture();
+        var guild = await bot.StartWithGuildAsync();
+        var spy = bot.JoinVerified(guild, "espia", Verified);
+        await BotFixture.Until(() => bot.Host.Client.GetGuild(guild).GetUser(spy) != null, "entre");
+        const string log = "📝-logs-sanciones";
+        bot.Discord.Handle("DELETE", $"channels/{bot.Discord.ChannelId(guild, log)}", null);
+        bot.Discord.MoveVoice(guild, spy, bot.Discord.ChannelId(guild, "➕ Crea tu Space"));
+        await BotFixture.Until(() => bot.Host.Client.GetGuild(guild).GetUser(spy).VoiceChannel?.Name == "🎙️ Space de espia", "lo mueva");
+        await bot.ReplyAsync(bot.Discord.Slash(guild, Chat, spy, "sala nombre", ("nombre", log)));
+        await BotFixture.Until(() => bot.Host.Client.GetGuild(guild).VoiceChannels.Any(c => c.Name == log), "la renombre");
+        var room = bot.Discord.ChannelId(guild, log);
+
+        Assert.Null(bot.Get<GuildRegistry>().TextChannel(bot.Host.Client.GetGuild(guild), log));
+        await bot.Get<LogsFeature>().WriteAsync(bot.Host.Client.GetGuild(guild), "secreto", Color.Red);
+        Assert.Empty(bot.Discord.Snapshot(() => bot.Discord.Messages.GetValueOrDefault(room)?.ToList() ?? []));
+
+        // Al reparar se crea un canal de registro nuevo en vez de apropiarse de la sala.
+        await bot.ReplyAsync(bot.Discord.Slash(guild, Chat, FakeDiscord.OwnerId, "servidor reparar"));
+        await BotFixture.Until(() => bot.Db.GetResource(guild, "channel", log) is { } id && id != room &&
+            bot.Discord.Channels(guild).Any(c => (ulong)c["id"]! == id), "recree el registro");
+    }
+
+    [Theory]
+    [InlineData("barrio"), InlineData("comunidad"), InlineData("estudio"), InlineData("gaming"), InlineData("negocio")]
+    public void Donde_no_se_puede_escribir_tampoco_se_abren_hilos(string id)
+    {
+        var template = BotFixture.Templates.Get(id)!;
+        var open = template.AllChannels.Where(c => c.Kind is Models.ChannelKind.Text or Models.ChannelKind.Announcement)
+            .SelectMany(c => c.Permissions.Select(p => (c.Name, p.Target, Deny: PermissionParser.Parse(p.Deny))))
+            .Where(p => (p.Deny & (ulong)GuildPermission.SendMessages) != 0 && (p.Deny & (ulong)GuildPermission.CreatePublicThreads) == 0);
+        Assert.Empty(open);
+        Assert.NotNull(template.Server.MutedRole);
+    }
+
+    [Fact]
+    public void Un_bot_nuevo_solo_mueve_su_propio_rol()
+    {
+        // De abajo arriba: miembro, propio del servidor, staff, coadministrador; el bot entra abajo del todo.
+        PlannedRole[] roles = [new(9, 1, RoleSlot.ExternalBot, 0), new(1, 2, RoleSlot.Member, 1), new(2, 3, RoleSlot.Existing, 0),
+            new(3, 4, RoleSlot.Staff, 9), new(4, 5, RoleSlot.ExistingAdmin, 0), new(5, 6, RoleSlot.Existing, 0)];
+        Assert.Equal([1UL, 2UL, 9UL, 3UL, 4UL, 5UL], RolePlanner.PlaceBot(roles, 9).OrderBy(p => p.Position).Select(p => p.Id));
+        Assert.Empty(RolePlanner.PlaceBot(roles, 77));
+        // Al montar, quien ya administraba sigue por encima de los moderadores de la plantilla.
+        Assert.Equal(4UL, RolePlanner.Plan(roles).MaxBy(p => p.Position).Id);
+    }
 }

@@ -14,6 +14,7 @@
     "AfkTimeoutSeconds": 900,
     "OwnerRole": "👑 Dueño",
     "BotRole": "🤖 Bots",
+    "MutedRole": "🔇 Silenciado",
     "EveryonePermissions": [
       "ViewChannel",
       "SendMessages",
